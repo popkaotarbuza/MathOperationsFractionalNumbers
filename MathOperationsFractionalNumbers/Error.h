@@ -19,7 +19,7 @@ enum ErrorType {
 
 struct Error {
 public:
-    Error();
+    Error(ErrorType errorType, const string& errorAttribute);
 	ErrorType errorType;            // Тип ошибки
     string errorAttribute;       // Аттрибут ошибки
     //std::string errorInputFileWay;  // Путь к входному файлу, если его не удалось прочитать
