@@ -3,37 +3,50 @@
 
 #include <fstream>
 
-bool readTXTfile(const string inputFilePath) {
-    //string inStr;
-    ifstream in;       // поток для чтения
-    in.open(inputFilePath); // окрываем файл для чтения
+string readTXTfile(const string& inputFilePath) {
+    ifstream in;       
+    in.open(inputFilePath); 
+    string emptyStr = {};
   
     if (!in.is_open()) {
-        Error::getErrorMessage(InFileNotExist, inputFilePath);
-        return false;
+		Error error(InFileNotExist, inputFilePath);
+        cout << error.getErrorMessage(error.errorType, error.errorAttribute) << endl;
+        return emptyStr;
     }
 	else
     {
-        vector<int> parts();
-		while (!in.eof())
-		{
-			string str;
-			in >> str;
-			cout << str << endl;
-		}
-        return true;
+        string inputStr;
+        unsigned int countStr = 0;
+        while (in >> inputStr) {
+            if (countStr > 1) {
+                Error error(MultipleLinesInFile, inputFilePath);
+                cout << error.getErrorMessage(error.errorType, error.errorAttribute) << endl;
+                return emptyStr;
+            }
+            countStr++;
+        }
+
+        LongFloatNumber expr(inputStr);
+        expr.parseInputString(inputStr);
+        return inputStr;
     }
 }
 
-void generateOutputTXTfile(const string outputFilePath) {
-    ofstream out;       // поток для чтения
-    out.open(outputFilePath); // окрываем файл для чтения
+void generateOutputTXTfile(const string& inputStr, const string& outputFilePath) {
+    ofstream out;       
+    out.open(outputFilePath);
+
+    LongFloatNumber expr;
+    string result = expr.pullExpr(inputStr);
 
     if (out.is_open())
     {
         out << "its output file" << endl;
     }
-    else Error::getErrorMessage(OutFileNotExist, outputFilePath);
+    else {
+        Error error(OutFileCreateFail, outputFilePath);
+        cout << error.getErrorMessage(error.errorType, error.errorAttribute) << endl;
+    }
 }
 
 int main(int argc, char* argv[]) {
@@ -41,11 +54,12 @@ int main(int argc, char* argv[]) {
     string outputFilePath;
 
     cin >> inputFilePath;
-
-    if (readTXTfile(inputFilePath)) {
-        return 0;
+    string inputStr = readTXTfile(inputFilePath);
+    if (!inputStr.empty()) {
+        cin >> outputFilePath;
+        generateOutputTXTfile(inputStr, outputFilePath);
     }
 
-    cin >> outputFilePath;
-	generateOutputTXTfile(outputFilePath);
+    
+	
 }

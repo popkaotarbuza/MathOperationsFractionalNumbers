@@ -6,26 +6,27 @@
 using namespace std;
 
 enum ErrorType {
-    NoError,                 // Ошибок нет
-    InFileNotExist,          // Входной файл не найден
-    OutFileNotExist,         // Выходного файл не найден
-    MultipleLinesInFile,     // Входной файл содержит более одной строки
-    OnlyTwoOperands,         // В строке должно быть только два операнда
-    OperandOutOfRange,       // Операнд выходит за пределы диапазона
-    UnsupportedOperator,     // Неподдерживаемая операция
-    InvalidOperand,          // Недопустимый операнд
-    MissingExponentOperand   // Отсутствует операнд степени
+    NoError,                 // РћС€РёР±РѕРє РЅРµС‚
+    InFileNotExist,          // Р’С…РѕРґРЅРѕР№ С„Р°Р№Р» РЅРµ РЅР°Р№РґРµРЅ
+    OutFileCreateFail,       // Р’С‹С…РѕРґРЅРѕР№ С„Р°Р№Р» РЅРµ РїРѕР»СѓС‡РёР»РѕСЃСЊ СЃРѕР·РґР°С‚СЊ
+    MultipleLinesInFile,     // Р’С…РѕРґРЅРѕР№ С„Р°Р№Р» СЃРѕРґРµСЂР¶РёС‚ Р±РѕР»РµРµ РѕРґРЅРѕР№ СЃС‚СЂРѕРєРё
+    OnlyTwoOperands,         // Р’ СЃС‚СЂРѕРєРµ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ С‚РѕР»СЊРєРѕ РґРІР° РѕРїРµСЂР°РЅРґР°
+    OperandOutOfRange,       // РћРїРµСЂР°РЅРґ РІС‹С…РѕРґРёС‚ Р·Р° РїСЂРµРґРµР»С‹ РґРёР°РїР°Р·РѕРЅР°
+    UnsupportedOperator,     // РќРµРїРѕРґРґРµСЂР¶РёРІР°РµРјР°СЏ РѕРїРµСЂР°С†РёСЏ
+    InvalidOperand,          // РќРµРґРѕРїСѓСЃС‚РёРјС‹Р№ РѕРїРµСЂР°РЅРґ
+    MissingExponentOperand   // РћС‚СЃСѓС‚СЃС‚РІСѓРµС‚ РѕРїРµСЂР°РЅРґ СЃС‚РµРїРµРЅРё
 };
 
 struct Error {
 public:
     Error(ErrorType errorType, const string& errorAttribute);
-	ErrorType errorType;            // Тип ошибки
-    string errorAttribute;       // Аттрибут ошибки
-    //std::string errorInputFileWay;  // Путь к входному файлу, если его не удалось прочитать
-    //std::string errorOutputFileWay; // Путь к выходному файлу, если его не удалось записать
 
-    // Метод получения текста сообщения об ошибке
+	ErrorType errorType;            // РўРёРї РѕС€РёР±РєРё
+    string errorAttribute;       // РђС‚С‚СЂРёР±СѓС‚ РѕС€РёР±РєРё
+    //std::string errorInputFileWay;  // РџСѓС‚СЊ Рє РІС…РѕРґРЅРѕРјСѓ С„Р°Р№Р»Сѓ, РµСЃР»Рё РµРіРѕ РЅРµ СѓРґР°Р»РѕСЃСЊ РїСЂРѕС‡РёС‚Р°С‚СЊ
+    //std::string errorOutputFileWay; // РџСѓС‚СЊ Рє РІС‹С…РѕРґРЅРѕРјСѓ С„Р°Р№Р»Сѓ, РµСЃР»Рё РµРіРѕ РЅРµ СѓРґР°Р»РѕСЃСЊ Р·Р°РїРёСЃР°С‚СЊ
+
+    // РњРµС‚РѕРґ РїРѕР»СѓС‡РµРЅРёСЏ С‚РµРєСЃС‚Р° СЃРѕРѕР±С‰РµРЅРёСЏ РѕР± РѕС€РёР±РєРµ
     string getErrorMessage(ErrorType errorType, const string& errorAttribute);
 };
 
