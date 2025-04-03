@@ -6,26 +6,24 @@
 
 using namespace std;
 
-// Перечисление типов узлов (число или операция)
+// РџРµСЂРµС‡РёСЃР»РµРЅРёРµ С‚РёРїРѕРІ СѓР·Р»РѕРІ (С‡РёСЃР»Рѕ РёР»Рё РѕРїРµСЂР°С†РёСЏ)
 enum LongFloatNumberPart {
-    IntegerPart,        // Целая часть
-    FractionalPart,     // Остаточная часть
+    IntegerPart,        // Р¦РµР»Р°СЏ С‡Р°СЃС‚СЊ
+    FractionalPart,     // РћСЃС‚Р°С‚РѕС‡РЅР°СЏ С‡Р°СЃС‚СЊ
 };
 
 class LongFloatNumber {
 public:
-    // Конструктор для числа (операнд)
-    LongFloatNumber(const string& value);
-    LongFloatNumber();
+    // РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РґР»СЏ С‡РёСЃР»Р° (РѕРїРµСЂР°РЅРґ)
+    LongFloatNumber() {};
+    LongFloatNumber(const string& value) {};
+    LongFloatNumber(LongFloatNumberPart part);
 
-    //// Конструктор для операции (+, -, *, /, ^)
+    //// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РґР»СЏ РѕРїРµСЂР°С†РёРё (+, -, *, /, ^)
     //LongFloatNumber(LongFloatNumber* leftOperand, LongFloatNumber* rightOperand, LongFloatNumber type);
-
-    // Геттеры для полей
     
-    string getValue() const;
-    /*LongFloatNumber* getLeft() const { return leftOperand; }
-    LongFloatNumber* getRight() const { return rightOperand; }*/
+    void parseInputString(const string& inputStr);
+    string getSubstr(const string& str, const int start, const int end);
 
     LongFloatNumber operator+(const LongFloatNumber& addends) const;
     LongFloatNumber operator-(const LongFloatNumber& subtrahend) const;
@@ -33,12 +31,14 @@ public:
     LongFloatNumber operator/(const LongFloatNumber& divisor) const;
     LongFloatNumber operator^(const LongFloatNumber& exponent) const;
 
+    string pullExpr(const string& inputStr);
+
 private:
     LongFloatNumberPart part;
-    string partValue;              
+    //string partValue;              
 
-    LongFloatNumber* leftOperand;
-    LongFloatNumber* rightOperand;
+    /*LongFloatNumber* leftOperand;
+    LongFloatNumber* rightOperand;*/
 };
 
 #endif // LONGFLOATNUMBER_H

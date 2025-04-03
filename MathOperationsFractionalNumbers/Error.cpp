@@ -1,30 +1,51 @@
 #include "Error.h"
-//Error::Error() {
-//    ErrorType errorType;
-//	errorType = ErrorType::NoError;
-//}
+Error::Error(ErrorType errorType, const string& errorAttribute) 
+    : errorType(errorType), errorAttribute(errorAttribute) {}
 
 string Error::getErrorMessage(ErrorType errorType, const string& errorAttribute) {
     switch (errorType) {
-        case ErrorType::NoError:
-            return "Ошибок нет.";
-        case ErrorType::InFileNotExist:
-            return "Неверно указан файл с входными данными. Возможно, файл не существует. Указанный путь входного файла: " + errorAttribute + " .";
-        case ErrorType::OutFileNotExist:
-            return "Неверно указан файл для выходных данных. Возможно указанного расположения не существует или нет прав на запись. Указанный путь выходного файла: " + errorAttribute + " .";
-        case ErrorType::MultipleLinesInFile:
-            return "Программа принимает на вход файлы из одной строки. Разместите каждую строчку в отдельном файле.";
-        case ErrorType::OnlyTwoOperands:
-            return "На входе должны быть ровно два операнда.";
-        case ErrorType::OperandOutOfRange:
-            return "Операнд " + errorAttribute + " не натуральное число, в котором не более 200 цифр.";
-        case ErrorType::UnsupportedOperator:
-            return "Не опознан оператор " + errorAttribute + " .";
-        case ErrorType::InvalidOperand:
-            return "Не опознан операнд " + errorAttribute + " .";
-        case ErrorType::MissingExponentOperand:
-            return "На входе должны быть ровно два операнда.";
-        default:
-            return "Неизвестная ошибка.";  
+    case ErrorType::NoError:
+        return "No errors.";
+    case ErrorType::InFileNotExist:
+        return "The input file is incorrectly specified. The file may not exist.\nSpecified input file path:\n'" + errorAttribute + "'.";
+    case ErrorType::OutFileCreateFail:
+        return "The output file is incorrectly specified. The specified location may not exist or there may be no write permissions.\nSpecified output file path:\n'" + errorAttribute + "'.";
+    case ErrorType::MultipleLinesInFile:
+        return "The program accepts input files with a single line. Place each line in a separate file.";
+    case ErrorType::OnlyTwoOperands:
+        return "There must be exactly two operands in the input.";
+    case ErrorType::OperandOutOfRange:
+        return "Operand " + errorAttribute + " is not a natural number with no more than 200 digits.";
+    case ErrorType::UnsupportedOperator:
+        return "Unrecognized operator " + errorAttribute + " .";
+    case ErrorType::InvalidOperand:
+        return "Unrecognized operand " + errorAttribute + " .";
+    case ErrorType::MissingExponentOperand:
+        return "There must be exactly two operands in the input.";
+    default:
+        return "Unknown error.";
     }
+
+    /*switch (errorType) {
+        case ErrorType::NoError:
+            return "РћС€РёР±РѕРє РЅРµС‚.";
+        case ErrorType::InFileNotExist:
+            return "РќРµРІРµСЂРЅРѕ СѓРєР°Р·Р°РЅ С„Р°Р№Р» СЃ РІС…РѕРґРЅС‹РјРё РґР°РЅРЅС‹РјРё. Р’РѕР·РјРѕР¶РЅРѕ, С„Р°Р№Р» РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚.\nРЈРєР°Р·Р°РЅРЅС‹Р№ РїСѓС‚СЊ РІС…РѕРґРЅРѕРіРѕ С„Р°Р№Р»Р°:\n'" + errorAttribute + "'.";
+        case ErrorType::OutFileNotExist:
+            return "РќРµРІРµСЂРЅРѕ СѓРєР°Р·Р°РЅ С„Р°Р№Р» РґР»СЏ РІС‹С…РѕРґРЅС‹С… РґР°РЅРЅС‹С…. Р’РѕР·РјРѕР¶РЅРѕ СѓРєР°Р·Р°РЅРЅРѕРіРѕ СЂР°СЃРїРѕР»РѕР¶РµРЅРёСЏ РЅРµ СЃСѓС‰РµСЃС‚РІСѓРµС‚ РёР»Рё РЅРµС‚ РїСЂР°РІ РЅР° Р·Р°РїРёСЃСЊ.\nРЈРєР°Р·Р°РЅРЅС‹Р№ РїСѓС‚СЊ РІС‹С…РѕРґРЅРѕРіРѕ С„Р°Р№Р»Р°:\n'" + errorAttribute + "'.";
+        case ErrorType::MultipleLinesInFile:
+            return "РџСЂРѕРіСЂР°РјРјР° РїСЂРёРЅРёРјР°РµС‚ РЅР° РІС…РѕРґ С„Р°Р№Р»С‹ РёР· РѕРґРЅРѕР№ СЃС‚СЂРѕРєРё. Р Р°Р·РјРµСЃС‚РёС‚Рµ РєР°Р¶РґСѓСЋ СЃС‚СЂРѕС‡РєСѓ РІ РѕС‚РґРµР»СЊРЅРѕРј С„Р°Р№Р»Рµ.";
+        case ErrorType::OnlyTwoOperands:
+            return "РќР° РІС…РѕРґРµ РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ СЂРѕРІРЅРѕ РґРІР° РѕРїРµСЂР°РЅРґР°.";
+        case ErrorType::OperandOutOfRange:
+            return "РћРїРµСЂР°РЅРґ " + errorAttribute + " РЅРµ РЅР°С‚СѓСЂР°Р»СЊРЅРѕРµ С‡РёСЃР»Рѕ, РІ РєРѕС‚РѕСЂРѕРј РЅРµ Р±РѕР»РµРµ 200 С†РёС„СЂ.";
+        case ErrorType::UnsupportedOperator:
+            return "РќРµ РѕРїРѕР·РЅР°РЅ РѕРїРµСЂР°С‚РѕСЂ " + errorAttribute + " .";
+        case ErrorType::InvalidOperand:
+            return "РќРµ РѕРїРѕР·РЅР°РЅ РѕРїРµСЂР°РЅРґ " + errorAttribute + " .";
+        case ErrorType::MissingExponentOperand:
+            return "РќР° РІС…РѕРґРµ РґРѕР»Р¶РЅС‹ Р±С‹С‚СЊ СЂРѕРІРЅРѕ РґРІР° РѕРїРµСЂР°РЅРґР°.";
+        default:
+            return "РќРµРёР·РІРµСЃС‚РЅР°СЏ РѕС€РёР±РєР°.";  
+    }*/
 }
