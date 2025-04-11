@@ -24,6 +24,7 @@
     <ProjectGuid>{c6afc8bc-57d2-4af0-b960-01ec9b5ee965}</ProjectGuid>
     <RootNamespace>MathOperationsFractionalNumbers</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>MainProgram</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
