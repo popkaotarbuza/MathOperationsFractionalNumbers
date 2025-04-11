@@ -1,5 +1,6 @@
 ﻿#include "Error.h"
 #include "LongFloatNumber.h"
+#include "Expression.h"
 
 #include <fstream>
 
@@ -29,6 +30,8 @@ void readTXTfile(string& inputStr, const string& inputFilePath) {
 
         inputStr = line;  // Сохраняем строку в inputStr
     }
+
+    in.close();
 }
 
 void generateOutputTXTfile(const string& inputStr, const string& outputFilePath) {
@@ -41,23 +44,26 @@ void generateOutputTXTfile(const string& inputStr, const string& outputFilePath)
         cout << error.getErrorMessage(error.errorType, error.errorAttribute) << endl;
     }
     else {
-        LongFloatNumber expr(inputStr);
+        Expression expr(inputStr);
         
-        out << expr.resultExpr(inputStr);  // Выводим результат операции
+        out << expr.calculateExpr().toString();  // Выводим результат операции
     }
+
+    out.close();
 }
+
 
 int main(int argc, char* argv[]) {
     string inputStr;
 
-    string inputFilePath;
-    string outputFilePath;
+    string inputFilePath = argv[1];
+    string outputFilePath = argv[2];
 
     //cin >> inputFilePath;
-    readTXTfile(inputStr, "input_multiplication.txt");
+    readTXTfile(inputStr, inputFilePath);
 
     if (!inputStr.empty()) {
         //cin >> outputFilePath;
-        generateOutputTXTfile(inputStr, "output.txt");
+        generateOutputTXTfile(inputStr, outputFilePath);
     }
 }

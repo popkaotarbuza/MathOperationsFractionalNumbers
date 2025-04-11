@@ -1,38 +1,13 @@
 #include "LongFloatNumber.h"
+#include "Expression.h"
 #include "Error.h"
 
-LongFloatNumber::LongFloatNumber(const string& inputStr) {
-	size_t firstSpace = inputStr.find(' ');
-	size_t secondSpace = inputStr.rfind(' ');
-
-	leftOperand = inputStr.substr(0, firstSpace);
-	rightOperand = inputStr.substr(firstSpace + 1, secondSpace - firstSpace - 1);
-	typeOfOperation = inputStr.substr(secondSpace + 1, (inputStr.length() - firstSpace));
-
-	lenLeft = leftOperand.length();
-	lenRight = rightOperand.length();
-
-	pointOfLeftOp = leftOperand.find('.');
-	pointOfRightOp = rightOperand.find('.');
-
-	if (lenLeft - pointOfLeftOp < lenRight - pointOfRightOp) {
-		differenceFractionalPartsOperands = (lenRight - pointOfRightOp) - (lenLeft - pointOfLeftOp);
-		leftOperand.append(differenceFractionalPartsOperands, '0');
-		lenLeft += differenceFractionalPartsOperands;
-	}
-	else {
-		differenceFractionalPartsOperands = (lenLeft - pointOfLeftOp) - (lenRight - pointOfRightOp);
-		rightOperand.append(differenceFractionalPartsOperands, '0');
-		lenRight += differenceFractionalPartsOperands;
-	}
-}
-
-vector<int> LongFloatNumber::convertOperandStringToVector(const string& str, const int& lenOp, const int& lenFractPartOp) const {
-	vector<int> result;
+LongFloatNumber::LongFloatNumber(const string& str) {
+	int baseLen = 9; // соответственно цифр будет в блоке
 
 	// Создаем копию строки, чтобы дополнить нулями, если нужно
 	string paddedStr = str;
-	int remainder = lenFractPartOp % baseLen;
+	int remainder = str.find('.') % baseLen;
 	if (remainder != 0) {
 		paddedStr.append(baseLen - remainder, '0');  // дополняем справа
 	}
@@ -40,33 +15,22 @@ vector<int> LongFloatNumber::convertOperandStringToVector(const string& str, con
 	// Удаляем точку из строки
 	paddedStr.erase(remove(paddedStr.begin(), paddedStr.end(), '.'), paddedStr.end());
 
-	//// Сохраняем позицию точки относительно конца строки
-	//pointIndexOut = paddedStr.length() - pointIndex;
-
-	/*for (int i = 0; i < paddedStr.length(); i += baseLen) {
-		int remaining = paddedStr.length() - i;
-		int currentLen = min(baseLen, remaining);
-		result.push_back(stoi(paddedStr.substr(i, currentLen)));
-	}*/
-
 	// Обрабатываем строку с конца, беря блоки по 9 символов
 	for (int i = paddedStr.size(); i > 0; i -= baseLen) {
 		if (i - baseLen < 0) {
-			result.push_back(stoi(paddedStr.substr(0, i)));
+			operand.push_back(stoi(paddedStr.substr(0, i)));
 		}
-		else result.push_back(stoi(paddedStr.substr(i - baseLen, baseLen)));
+		else operand.push_back(stoi(paddedStr.substr(i - baseLen, baseLen)));
 	}
-	
-	return result;
 }
 
-LongFloatNumber LongFloatNumber::operator+(const LongFloatNumber& addends) const{
+LongFloatNumber& LongFloatNumber::operator+(const LongFloatNumber& addends) const{
 	LongFloatNumber result;
 
 	// контейнер для хранения первого операнда выражения, где его элементы - части большого числа (большего чем int и long long), каждое из которых меньше base
-	vector<int> vectorLeftOp = convertOperandStringToVector(leftOperand, lenLeft, lenLeft - pointOfLeftOp - 1);
+	vector<int> vectorLeftOp = this->operand;
 	// контейнер для хранения второго операнда выражения, где его элементы - части большого числа (большего чем int и long long), каждое из которых меньше base
-	vector<int> vectorRightOp = convertOperandStringToVector(rightOperand, lenRight, lenRight - pointOfRightOp - 1);
+	vector<int> vectorRightOp = addends.operand;
 
 	size_t vectorLenLeft = vectorLeftOp.size();		// длина строки левого операнда
 	size_t vectorLenRight = vectorRightOp.size();	// длина строки левого операнда
@@ -93,21 +57,19 @@ LongFloatNumber LongFloatNumber::operator+(const LongFloatNumber& addends) const
 		}
 	}
 
-	reverse(vectorLeftOp.begin(), vectorLeftOp.end());
-	string resultStr = convertResultVectorToString(vectorLeftOp);
 	// записываем значение в целую часть результирующего большого числа первое слагаемое, в которое записали сумму целых частей исходных первого и второго операндов
-	result.resultNumber = resultStr;
+	result.operand = vectorLeftOp;
 
 	return result;
 }
 
-LongFloatNumber LongFloatNumber::operator-(const LongFloatNumber& subtrahend) const {
+LongFloatNumber& LongFloatNumber::operator-(const LongFloatNumber& subtrahend) const {
 	LongFloatNumber result;
 
 	// контейнер для хранения первого операнда выражения, где его элементы - части большого числа (большего чем int и long long), каждое из которых меньше base
-	vector<int> vectorLeftOp = convertOperandStringToVector(leftOperand, lenLeft, lenLeft - pointOfLeftOp - 1);
+	vector<int> vectorLeftOp = this->operand;
 	// контейнер для хранения второго операнда выражения, где его элементы - части большого числа (большего чем int и long long), каждое из которых меньше base
-	vector<int> vectorRightOp = convertOperandStringToVector(rightOperand, lenRight, lenRight - pointOfRightOp - 1);
+	vector<int> vectorRightOp = subtrahend.operand;
 
 	size_t vectorLenLeft = vectorLeftOp.size();		// длина строки левого операнда
 	size_t vectorLenRight = vectorRightOp.size();	// длина строки левого операнда
@@ -128,20 +90,18 @@ LongFloatNumber LongFloatNumber::operator-(const LongFloatNumber& subtrahend) co
 		}
 		else carry = 0;
 	}
-	reverse(vectorLeftOp.begin(), vectorLeftOp.end());
-	string resultStr = convertResultVectorToString(vectorLeftOp);
-	result.resultNumber = resultStr;
+	result.operand = vectorLeftOp;
 
 	return result;
 }
 
-LongFloatNumber LongFloatNumber::operator*(const LongFloatNumber& factors) const {
+LongFloatNumber& LongFloatNumber::operator*(const LongFloatNumber& factors) const {
 	LongFloatNumber result;
 
 	// контейнер для хранения первого операнда выражения, где его элементы - части большого числа (большего чем int и long long), каждое из которых меньше base
-	vector<int> vectorLeftOp = convertOperandStringToVector(leftOperand, lenLeft, lenLeft - pointOfLeftOp);
+	vector<int> vectorLeftOp = this->operand;
 	// контейнер для хранения второго операнда выражения, где его элементы - части большого числа (большего чем int и long long), каждое из которых меньше base
-	vector<int> vectorRightOp = convertOperandStringToVector(rightOperand, lenRight, lenRight - pointOfRightOp);
+	vector<int> vectorRightOp = factors.operand;
 
 	size_t vectorLenLeft = vectorLeftOp.size();		// длина строки левого операнда
 	size_t vectorLenRight = vectorRightOp.size();	// длина строки левого операнда
@@ -161,42 +121,39 @@ LongFloatNumber LongFloatNumber::operator*(const LongFloatNumber& factors) const
 			carry = int(current / base);
 		}
 	}
-	reverse(vectorResult.begin(), vectorResult.end());
-	string resultStr = convertResultVectorToString(vectorResult);
-	result.resultNumber = resultStr;
 
 	return result;
 }
 
-LongFloatNumber LongFloatNumber::operator/(const LongFloatNumber& divisor) const {
+LongFloatNumber& LongFloatNumber::operator/(const LongFloatNumber& divisor) const {
 	LongFloatNumber result;
 
-	// контейнер для хранения первого операнда выражения, где его элементы - части большого числа (большего чем int и long long), каждое из которых меньше base
-	vector<int> vectorLeftOp = convertOperandStringToVector(leftOperand, lenLeft, lenLeft - pointOfLeftOp);
-	// контейнер для хранения второго операнда выражения, где его элементы - части большого числа (большего чем int и long long), каждое из которых меньше base
-	vector<int> vectorRightOp = convertOperandStringToVector(rightOperand, lenRight, lenRight - pointOfRightOp);
+	//// контейнер для хранения первого операнда выражения, где его элементы - части большого числа (большего чем int и long long), каждое из которых меньше base
+	//vector<int> vectorLeftOp = this->operand;
+	//// контейнер для хранения второго операнда выражения, где его элементы - части большого числа (большего чем int и long long), каждое из которых меньше base
+	//vector<int> vectorRightOp = divisor.operand;
 
-	size_t vectorLenLeft = vectorLeftOp.size();		// длина строки левого операнда
-	size_t vectorLenRight = vectorRightOp.size();	// длина строки левого операнда
+	//size_t vectorLenLeft = vectorLeftOp.size();		// длина строки левого операнда
+	//size_t vectorLenRight = vectorRightOp.size();	// длина строки левого операнда
 
-	long long divisorNum = stoi(rightOperand);
+	//int divisorNum = accumulate(vectorRightOp;
 
-	int carry = 0;
-	long long current = 0;
-	for (int i = (int)vectorLenLeft - 1; i >= 0; --i) {
-		current = vectorLeftOp[i] + carry * 1ll * divisorNum;
-		vectorLeftOp[i] = int(current % divisorNum);
-		carry = int(current / divisorNum);
-	}
+	//int carry = 0;
+	//long long current = 0;
+	//for (int i = (int)vectorLenLeft - 1; i >= 0; --i) {
+	//	current = vectorLeftOp[i] + carry * 1ll * divisorNum;
+	//	vectorLeftOp[i] = int(current % divisorNum);
+	//	carry = int(current / divisorNum);
+	//}
 	return result;
 }
 
-LongFloatNumber LongFloatNumber::operator^(const LongFloatNumber& exponent) const {
+LongFloatNumber& LongFloatNumber::operator^(const LongFloatNumber& exponent) const {
 	LongFloatNumber result;
 
-	int exponentLongFloatNum = stoi(rightOperand);
+	/*LongFloatNumber baseNum = *this;
 
-	LongFloatNumber baseNum = *this;
+	int exponentLongFloatNum = exponent;
 
 	while (exponentLongFloatNum > 0) {
 		if (exponentLongFloatNum % 2 == 1) {
@@ -204,64 +161,29 @@ LongFloatNumber LongFloatNumber::operator^(const LongFloatNumber& exponent) cons
 		}
 		result = baseNum * baseNum;
 		exponentLongFloatNum /= 2;
-	}
+	}*/
 
 	return result;
 }
 
-LongFloatNumber& LongFloatNumber::operator=(const LongFloatNumber& other) {
-	if (this != &other) {
-		// Присваиваем все необходимые поля (или используем их копирование)
-		this->leftOperand = other.leftOperand;
-		this->rightOperand = other.rightOperand;
-		this->typeOfOperation = other.typeOfOperation;
-		this->resultNumber = other.resultNumber;
-		//this->partValue = other.partValue;
-	}
-	return *this;
-}
-
-LongFloatNumber LongFloatNumber::resultExpr(const string& inputStr) {
-	LongFloatNumber expr(inputStr);
-
-	if (expr.typeOfOperation == "+") {
-		LongFloatNumber result = *this + expr;
-		return result;
-	}
-	else if (expr.typeOfOperation == "-") {
-		LongFloatNumber result = *this - expr;
-		return result;
-	}
-	else if (expr.typeOfOperation == "*") {
-		LongFloatNumber result = *this * expr;
-		return result;
-	}
-	else if (expr.typeOfOperation == "/") {
-		LongFloatNumber result = *this / expr;
-		return result;
-	}
-	else if (expr.typeOfOperation == "^") {
-		LongFloatNumber result = *this ^ expr;
-		return result;
-	}
-	else {
-		Error error(UnsupportedOperator, typeOfOperation);
-		error.getErrorMessage(error.errorType, error.errorAttribute);
-	}
-}
-
-string LongFloatNumber::convertResultVectorToString(const vector<int>& vec) const {
-	int pointIndexStr = max(pointOfLeftOp, pointOfRightOp);
-
+string& LongFloatNumber::toString() const {
+	Expression expr;
 	stringstream ss;
 
-	for (auto it : vec) {
+	for (auto it : operand) {
 		ss << it;
 	}
 
-	string resultStr = ss.str(); ss.str();
-	resultStr.insert(pointIndexStr, ".");
+	string resultStr = ss.str();
+	resultStr.insert(expr.pointIndexStr, ".");
 	resultStr.erase(resultStr.find_last_not_of('0') + 1);
 
 	return resultStr;
+}
+
+LongFloatNumber& LongFloatNumber::operator=(const LongFloatNumber& other) {
+	if (this != &other) {
+		this->operand = other.operand;
+	}
+	return *this;
 }
