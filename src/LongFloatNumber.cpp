@@ -2,10 +2,10 @@
 #include "Expression.h"
 #include "Error.h"
 
-LongFloatNumber::LongFloatNumber(const string& str) {
+LongFloatNumber::LongFloatNumber(const string& inputOperand) {
 	int baseLen = 9;  // Длина блока
 
-	string paddedStr = str;
+	string paddedStr = inputOperand;
 	int remainder = (paddedStr.length() - paddedStr.find(".") - 1) % baseLen;
 	if (remainder != 0) {
 		paddedStr.append(baseLen - remainder, '0'); 
@@ -160,6 +160,7 @@ LongFloatNumber LongFloatNumber::operator^(const int& exponent) const {
 	LongFloatNumber baseNum = *this;
 	int exp = exponent;
 	bool negative = false;
+	// Проверяем на отрицательный показатель степени
 	if (exp < 0) {
 		exp = -1*exp;
 		negative = true;
@@ -174,10 +175,10 @@ LongFloatNumber LongFloatNumber::operator^(const int& exponent) const {
 		baseNum = baseNum * baseNum;
 		exp /= 2;
 	}
+	// Если показатель степени отрицательный, то единицу делим на результат возведения в степень с положительной экспонентой
 	if (negative) {
 		result = LongFloatNumber("1") / result;
 	}
-	
 
 	return result;
 }
@@ -210,5 +211,9 @@ bool LongFloatNumber::operator<=(const LongFloatNumber& other) const {
 
 	// Если числа одинаковые
 	return true;
+}
+
+vector<int> LongFloatNumber::getOperand() const {
+	return this->operand;
 }
 

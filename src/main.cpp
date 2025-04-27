@@ -4,15 +4,16 @@
 
 #include <fstream>
 
-void readTXTfile(string& inputStr, const string& inputFilePath) {
+int readTXTfile(string& inputStr, const string& inputFilePath, ErrorType& errorType, string& errorAttribute) {
     ifstream in;       
     in.open(inputFilePath); 
   
     if (!in.is_open()) {
-		Error error(InFileNotExist, inputFilePath);
-        cout << error.getErrorMessage(error.errorType, error.errorAttribute) << endl;
-        inputStr = {};
-        return;
+        errorType = InFileNotExist;
+        errorAttribute = inputFilePath;
+
+        in.close();
+        return 1;
     }
     unsigned int countStr = 0;
     string line;
@@ -20,31 +21,38 @@ void readTXTfile(string& inputStr, const string& inputFilePath) {
     while (getline(in, line)) {
         countStr++;
         if (countStr > 1) {
-            Error error(MultipleLinesInFile, inputFilePath);
-            cout << error.getErrorMessage(error.errorType, error.errorAttribute) << endl;
-            inputStr = {};  
-            break;
+            errorType = MultipleLinesInFile;
+            errorAttribute = inputFilePath;
+            in.close();
         }
         inputStr = line;  
     }
 
     in.close();
+    return 0;
 }
 
-void generateOutputTXTfile(const string& inputStr, const string& outputFilePath) {
+int generateOutputTXTfile(const string& inputStr, const string& outputFilePath, ErrorType& errorType, string& errorAttribute) {
     ofstream out;       
     out.open(outputFilePath);
 
     if (!out.is_open()) {
-        Error error(OutFileCreateFail, outputFilePath);
-        cout << error.getErrorMessage(error.errorType, error.errorAttribute) << endl;
+        out.close();
+        errorType = OutFileCreateFail;
+        errorAttribute = outputFilePath;
+        return 1;
     }
     else {
         Expression expr(inputStr);
-        out << expr.calculateExpr();
+        errorType = expr.getErrorType();
+        errorAttribute = expr.getErrorAttribute();
+
+        if (errorType != NoError) return 1;
+        else out << expr.calculateExpr();
     }
 
     out.close();
+    return 0;
 }
 
 
@@ -53,18 +61,24 @@ int main(int argc, char* argv[]) {
     //    cout << "Usage: " << argv[0] << " <input_file> <output_file>" << endl;
     //    return 1; // Завершаем программу с ошибкой, если аргументов недостаточно
     //}
+    Error error;
+    ErrorType errorType = NoError;
+    string errorAttribute = "";
 
-    string inputStr;
+    string inputStr = "";
 
     string inputFilePath = argv[1];
     string outputFilePath = argv[2];
 
+    cout << "ладада";
+
     // string inputFilePath = "input.txt";
 	// string outputFilePath = "output.txt";
 
-    readTXTfile(inputStr, inputFilePath);
-
-    if (!inputStr.empty()) {
-        generateOutputTXTfile(inputStr, outputFilePath);
+    if (readTXTfile(inputStr, inputFilePath, errorType, errorAttribute) || generateOutputTXTfile(inputStr, outputFilePath, errorType, errorAttribute)) {
+        cout << error.getErrorMessage(errorType, errorAttribute) << endl;
+        return 1;
     }
+
+    return 0;
 }

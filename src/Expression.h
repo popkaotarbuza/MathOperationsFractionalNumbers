@@ -6,37 +6,44 @@
 #include <sstream>
 #include <map>
 #include "LongFloatNumber.h"
+#include "Error.h"
 
 using namespace std;
 
 enum ExpressionType {
-	Addition,
-	Substraction,
-	Multiplication,
-	Division,
-	Exponentation,
-	Unknown
+	Unknown,									// Неизвестная операция
+	Addition,									// Операция сложения
+	Substraction,								// Операция вычитания
+	Multiplication,								// Операция умножения
+	Division,									// Операция деления
+	Exponentation								// Операция возведения в степень
 };
 
 class Expression
 {
 public: 
-	//Expression() {};
-	Expression(const string &inputStr);
+	Expression(const string &inputStr);			// Конструктор для парсинга строки выражения
 
-	string calculateExpr();
+	string calculateExpr();						// Метод для вычисления результата выражения
+
+	// Геттеры для типа ошибки и ее аттрибута
+	ErrorType getErrorType() const;
+	string getErrorAttribute() const;   
 
 private:
-	ExpressionType operation;
+	ExpressionType typeOper;					// Тип операции
 
-	int pointIndexStrFromEnd = 0;
+	int pointIndexStrFromEnd = 0;				// Индекс запятой в строке с конца
 
-	string typeOfOperation = "";
+	string valOper = "";						// Значение операции
 
-	LongFloatNumber leftOperand;
-	LongFloatNumber rightOperand;
+	LongFloatNumber leftOperand;				// Значение левого операнда
+	LongFloatNumber rightOperand;				// Значение правого операнда
 
-	int exponent = 0;
+	int exponent = 0;							// Значение показателя степени
+
+	ErrorType errorType;						// Тип ошибки
+	string errorAttribute;						// Аттрибут ошибки
 };
 
 #endif // EXPRESSION_H

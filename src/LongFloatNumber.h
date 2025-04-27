@@ -4,15 +4,14 @@
 #include <iostream>
 #include <vector>
 #include <sstream>
-#include <iomanip>  // Для setw и setfill
 
 using namespace std;
 
 class LongFloatNumber {
 public:
-    LongFloatNumber() {};
+    LongFloatNumber() {};                         // Конструктор по умолчанию
 
-    LongFloatNumber(const string& inputStr);
+    LongFloatNumber(const string& inputOperand);  // Конструктор для парсинга операнда из строки в вектор
 
     // Перегруженные операторы математических операций над дробными числами
     LongFloatNumber operator+(const LongFloatNumber& addends) const;
@@ -23,10 +22,12 @@ public:
     LongFloatNumber& operator=(const LongFloatNumber& other);
     bool operator<=(const LongFloatNumber& other) const;
 
-    vector<int> operand;
+    vector<int> getOperand() const;               //Геттер для значения операнда
 
 private:
-    const int base = 1000 * 1000 * 1000; // базовый множитель
+    const int base = 1000 * 1000 * 1000;          // базовый множитель
+
+    vector<int> operand;                          // Значение операнда, представленного в виде вектора
 };
 
 #endif // LONGFLOATNUMBER_H

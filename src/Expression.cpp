@@ -1,68 +1,111 @@
 #include "Expression.h"
 #include "Error.h"
 
-Expression::Expression(const string& inputStr) {
+Expression::Expression(const string& inputStr) 
+	: errorType(NoError), typeOper(Unknown) {
+
+	// Парсим первый операнд
 	int firstSpace = inputStr.find(' ');
-	int secondSpace = inputStr.rfind(' ');
-
 	string leftOperandStr = inputStr.substr(0, firstSpace);
-	string rightOperandStr = inputStr.substr(firstSpace + 1, secondSpace - firstSpace - 1);
-	// Парсим операцию
-	typeOfOperation = inputStr.substr(secondSpace + 1, (inputStr.length() - firstSpace));
+	int lenLeft = leftOperandStr.length();
 
-	// Создаем словарь операций
-	map<string, ExpressionType> operation_dict;
-	operation_dict["+"] = Addition;
-	operation_dict["-"] = Substraction;
-	operation_dict["*"] = Multiplication;
-	operation_dict["/"] = Division;
-	operation_dict["^"] = Exponentation;
-
-	// Проверяем , что операция поддерживается
-	auto it = operation_dict.find(typeOfOperation);
-	if (it == operation_dict.end()) {
-		operation = Unknown; 
+	// Проверяем , что первый операнд корректен
+	if (leftOperandStr.empty()) {
+		errorType = OnlyTwoOperands;
+		errorAttribute = leftOperandStr;
 		return;
 	}
-	else {
-		operation = it->second;
-		// При сложении двух десятичных чисел количество знаков после запятой в результате — это максимум из количества знаков после запятой у каждого из слагаемых.
-		if (it->second == Substraction || it->second == Addition) pointIndexStrFromEnd = max(leftOperandStr.rfind('.'), rightOperandStr.rfind('.'));
-		// При умножении двух десятичных чисел общее количество знаков после запятой в результате равно сумме количества знаков после запятой у обоих множителей.
-		else if (it->second == Multiplication) {
-			pointIndexStrFromEnd = leftOperandStr.rfind('.') + rightOperandStr.rfind('.');
-		}
-		// При возведении в степень с целым положительным показателем степени, количество знаков после запятой у числа умножается на значение степени.
-		else if (it->second == Exponentation) {
-			pointIndexStrFromEnd = leftOperandStr.rfind('.') * stoi(rightOperandStr);
-			leftOperand = LongFloatNumber(leftOperandStr);
-			exponent = stoi(rightOperandStr);
+	else if (lenLeft - 1 > 200) {
+		errorType = OperandOutOfRange;
+		errorAttribute = leftOperandStr;
+		return;
+	}
+	for (auto it : leftOperandStr) {
+		if (!isdigit(it) && it != '.') {
+			errorType = InvalidOperand;
+			errorAttribute = leftOperandStr;
 			return;
 		}
-		// Добавляем нули к дробной части, чтобы они совпадали по длине
-		int lenLeft = leftOperandStr.length();
-		int lenRight = rightOperandStr.length();
-
-		int pointOfLeftOp = leftOperandStr.find('.');
-		int pointOfRightOp = rightOperandStr.find('.');
-
-		if (lenLeft - pointOfLeftOp < lenRight - pointOfRightOp) {
-			int differenceFractionalPartsOperands = (lenRight - pointOfRightOp) - (lenLeft - pointOfLeftOp);
-			leftOperandStr.append(differenceFractionalPartsOperands, '0');
-		}
-		else {
-			int differenceFractionalPartsOperands = (lenLeft - pointOfLeftOp) - (lenRight - pointOfRightOp);
-			rightOperandStr.append(differenceFractionalPartsOperands, '0');
-		}
-		leftOperand = LongFloatNumber(leftOperandStr);
-		rightOperand = LongFloatNumber(rightOperandStr);
 	}
+
+	// Парсим второй операнд
+	int secondSpace = inputStr.rfind(' ');
+	string rightOperandStr = inputStr.substr(firstSpace + 1, secondSpace - firstSpace - 1);
+	int lenRight = rightOperandStr.length();
+
+	// Проверяем , что второй операнд корректен
+	if (rightOperandStr.empty()) {
+		errorType = OnlyTwoOperands;
+		errorAttribute = rightOperandStr;
+		return;
+	}
+	else if (lenRight - 1 > 200) {
+		errorType = OperandOutOfRange;
+		errorAttribute = rightOperandStr;
+		return;
+	}
+	for (auto it : rightOperandStr) {
+		if (!isdigit(it) && it != '.') {
+			errorType = InvalidOperand;
+			errorAttribute = rightOperandStr;
+			return;
+		}
+	}
+
+	// Создаем словарь операций
+	map<string, ExpressionType> operation_dict{
+		{"+", Addition},
+		{"-", Substraction},
+		{"*", Multiplication},
+		{"/", Division},
+		{"^", Exponentation}
+	};
+
+	// Парсим операцию
+	valOper = inputStr.substr(secondSpace + 1, (inputStr.length() - firstSpace));
+
+	// Проверяем , что операция поддерживается
+	auto it = operation_dict.find(valOper);
+	if (it == operation_dict.end()) {
+		errorType = UnsupportedOperator;
+		errorAttribute = valOper;
+		return;
+	}
+
+	typeOper = it->second;
+	// При сложении двух десятичных чисел количество знаков после запятой в результате — это максимум из количества знаков после запятой у каждого из слагаемых.
+	if (it->second == Substraction || it->second == Addition) pointIndexStrFromEnd = max(leftOperandStr.rfind('.'), rightOperandStr.rfind('.'));
+	// При умножении двух десятичных чисел общее количество знаков после запятой в результате равно сумме количества знаков после запятой у обоих множителей.
+	else if (it->second == Multiplication) {
+		pointIndexStrFromEnd = leftOperandStr.rfind('.') + rightOperandStr.rfind('.');
+	}
+	// При возведении в степень с целым положительным показателем степени, количество знаков после запятой у числа умножается на значение степени.
+	else if (it->second == Exponentation) {
+		pointIndexStrFromEnd = leftOperandStr.rfind('.') * stoi(rightOperandStr);
+		leftOperand = LongFloatNumber(leftOperandStr);
+		exponent = stoi(rightOperandStr);
+		return;
+	}
+	// Добавляем нули к дробной части, чтобы они совпадали по длине
+	int pointOfLeftOp = leftOperandStr.find('.');
+	int pointOfRightOp = rightOperandStr.find('.');
+
+	if (lenLeft - pointOfLeftOp < lenRight - pointOfRightOp) {
+		int differenceFractionalPartsOperands = (lenRight - pointOfRightOp) - (lenLeft - pointOfLeftOp);
+		leftOperandStr.append(differenceFractionalPartsOperands, '0');
+	}
+	else {
+		int differenceFractionalPartsOperands = (lenLeft - pointOfLeftOp) - (lenRight - pointOfRightOp);
+		rightOperandStr.append(differenceFractionalPartsOperands, '0');
+	}
+	leftOperand = LongFloatNumber(leftOperandStr);
+	rightOperand = LongFloatNumber(rightOperandStr);
 }
 
 string Expression::calculateExpr() {
 	LongFloatNumber result;
 
-	switch(operation) {
+	switch(typeOper) {
 	case Addition:
 		result = leftOperand + rightOperand;
 		break;
@@ -78,16 +121,14 @@ string Expression::calculateExpr() {
 	case Exponentation:
 		result = leftOperand ^ exponent;
 		break;
-	case Unknown:
-		Error error(UnsupportedOperator, typeOfOperation);
-		error.getErrorMessage(error.errorType, error.errorAttribute);
-        return {};
 	}
+
+	vector<int> resultVector = result.getOperand();
 
 	// Преобразуем результат в строку
     stringstream ss;
-	std::reverse(result.operand.begin(), result.operand.end());
-    for (auto it : result.operand) {
+	std::reverse(resultVector.begin(), resultVector.end());
+    for (auto it : resultVector) {
         ss << it;
     }
     string resultStr = ss.str(); 
@@ -98,4 +139,11 @@ string Expression::calculateExpr() {
 	resultStr.insert(pointIndexStrFromEnd, "."); // Вставляем точку в нужную позицию
 
     return resultStr;
+}
+
+ErrorType Expression::getErrorType() const {
+	return this->errorType;
+}
+string Expression::getErrorAttribute() const {
+	return this->errorAttribute;
 }
