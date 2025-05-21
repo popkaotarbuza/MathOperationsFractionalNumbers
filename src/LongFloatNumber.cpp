@@ -180,6 +180,13 @@ LongFloatNumber LongFloatNumber::operator^(const int& exponent) const {
 		result = LongFloatNumber("1") / result;
 	}
 
+	for (auto it = result.operand.begin(); it != result.operand.end(); ) {
+	if (*it == 0)
+		it = result.operand.erase(it);
+	else
+		++it;
+	}
+
 	return result;
 }
 
