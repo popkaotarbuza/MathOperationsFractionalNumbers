@@ -362,3 +362,12 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 /MathOperationsFractionalNumbers/jisjv
+
+# Local editor settings and analysis/build intermediates
+.vscode/
+rsm_file_list.lst
+*.exp
+*.lib
+
+# Local backup contains another .git directory and build outputs
+/MathOperationsWithLongFloatNumbers.zip
