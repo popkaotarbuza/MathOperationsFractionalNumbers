@@ -1,4 +1,9 @@
-﻿#include "Error.h"
+﻿/**
+ * \file Error.cpp
+ * \brief Реализация структуры Error — обработка и генерация сообщений об ошибках.
+ */
+
+#include "Error.h"
 
 Error::Error()
     : errorType(NoError), errorAttribute("") {
@@ -38,7 +43,8 @@ string Error::getErrorMessage(ErrorType errorType, const string& errorAttribute)
 
     case ErrorType::DivisionByZero:
         return "Деление на ноль запрещено!";
-
+    case ErrorType::ZeroExponentationByZero:
+        return "0^0 - это неопределенность!";
     default:
         return "Неизвестная ошибка.";
     }

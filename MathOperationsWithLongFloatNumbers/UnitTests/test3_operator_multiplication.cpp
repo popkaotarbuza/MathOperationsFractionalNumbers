@@ -1,4 +1,18 @@
-﻿#include "pch.h"
+﻿/**
+ * \file test3_operator_multiplication.cpp
+ * \brief Модульные тесты для проверки оператора умножения класса LongFloatNumber.
+ *
+ * Данный файл содержит набор тестов для проверки корректности работы оператора умножения (*) для длинных чисел с плавающей точкой.
+ * Каждый тест проверяет отдельный случай: обычное сложение, сложение с нулевой целой частью, сложение с нулевой дробной частью и др.
+ *
+ * Тесты реализованы с использованием Microsoft Visual Studio CppUnitTestFramework.
+ *
+ * \note Данный файл предназначен только для модульного тестирования и не входит в состав основной программы.
+ * \author Litvinov Pavel
+ * \date June 2025
+ */
+
+#include "pch.h"
 #include "CppUnitTest.h"
 #include "../MathOperationsWithLongFloatNumbers/LongFloatNumber.h"
 
@@ -6,10 +20,21 @@ using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
 namespace test_operator_multiplication
 {
+	/**
+	 * \class test_operator_multiplication
+	 * \brief Класс с тестами оператора умножения LongFloatNumber.
+	 *
+	 * Каждый тестовый метод проверяет отдельный аспект работы оператора умножения.
+	 */
 	TEST_CLASS(test_operator_multiplication)
 	{
 	public:
-
+		/**
+		 * \brief Проверяет умножение простых чисел с плавающей точкой.
+		 *
+		 * Тестирует случай, когда оба множителя имеют ненулевые целые и дробные части.
+		 * Ожидается корректный результат произведения для базовой операции умножения.
+		 */
 		TEST_METHOD(Mult_SimpleFloatNumbers)
 		{
 			LongFloatNumber a("5.1");
@@ -21,6 +46,12 @@ namespace test_operator_multiplication
 
 			Assert::AreEqual(expected_sum, sum);
 		}
+		/**
+		 * \brief Проверяет умножение чисел с нулевой целой частью.
+		 *
+		 * Тестирует корректность умножения чисел, у которых целая часть равна нулю.
+		 * Ожидается, что результат также будет корректным малым дробным числом.
+		 */
 		TEST_METHOD(Mult_SimpleFloatNumbers_WithZeroIntPart)
 		{
 			LongFloatNumber a("0.05");
@@ -32,6 +63,12 @@ namespace test_operator_multiplication
 
 			Assert::AreEqual(expected_sum, sum);
 		}
+		/**
+		 * \brief Проверяет умножение чисел с нулевой дробной частью.
+		 *
+		 * Тестирует случай, когда у одного или обоих множителей отсутствует дробная часть.
+		 * Ожидается корректный целый результат.
+		 */
 		TEST_METHOD(Mult_SimpleFloatNumbers_WithZeroFractPart)
 		{
 			LongFloatNumber a("56.0");
@@ -43,7 +80,12 @@ namespace test_operator_multiplication
 
 			Assert::AreEqual(expected_sum, sum);
 		}
-
+		/**
+		 * \brief Проверяет умножение больших длинных чисел с плавающей точкой.
+		 *
+		 * Тестирует корректность работы оператора умножения для длинных чисел с большим количеством знаков.
+		 * Проверяется точность результата и правильная обработка дробной части.
+		 */
 		TEST_METHOD(Mult_LongFloatNumbers)
 		{
 			LongFloatNumber a("99999.999");
@@ -55,7 +97,12 @@ namespace test_operator_multiplication
 
 			Assert::AreEqual(expected_mult, mult);
 		}
-
+		/**
+		 * \brief Проверяет умножение числа с нулевой дробной частью и числа с нулевой целой частью.
+		 *
+		 * Тестирует работу умножения для комбинации числа вида 0.XX и числа вида XX.0.
+		 * Ожидается корректный дробный результат.
+		 */
 		TEST_METHOD(Mult_ZeroFractPartAndZeroIntPart)
 		{
 			LongFloatNumber a("0.05");
@@ -67,7 +114,12 @@ namespace test_operator_multiplication
 
 			Assert::AreEqual(expected_mult, mult);
 		}
-
+		/**
+		 * \brief Проверяет умножение очень малых чисел.
+		 *
+		 * Тестирует работу умножения для чисел, близких к нулю, с целью проверки точности и обработки очень малых значений.
+		 * Ожидается корректный и точный результат.
+		 */
 		TEST_METHOD(Mult_VerySmallNumbers)
 		{
 			LongFloatNumber a("0.0001");

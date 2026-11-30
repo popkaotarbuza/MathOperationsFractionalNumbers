@@ -1,42 +1,45 @@
-﻿#include "LongFloatNumber.h"
+﻿/**
+ * \file LongFloatNumber.cpp
+ * \brief Реализация класса LongFloatNumber: длинная арифметика с точностью.
+ */
+
+#include "LongFloatNumber.h"
 #include "Expression.h"
 #include "Error.h"
 
-LongFloatNumber::LongFloatNumber(const string& inputOperand) : resultStr(inputOperand) {
-	size_t pointPos = inputOperand.find('.'); // Ищем позицию десятичной точки
 
-	// Если точка не найдена, значит в числе только целая часть
-	if (pointPos == std::string::npos) {
-		// Перебираем все символы и записываем цифры в IntPart
-		for (char ch : inputOperand) {
-			if (ch >= '0' && ch <= '9') {
-				IntPart.push_back(ch - '0');
-			}
-		}
-		// Для целого числа дробная часть — просто [0]
-		FractPart.push_back(0);
+LongFloatNumber::LongFloatNumber(const string& inputOperand)
+	: resultStr(inputOperand)
+{
+	// Поиск позиции точки
+	int pointPos = inputOperand.find('.');
+
+	// Обработка целой части (до точки или всю строку, если точки нет)
+	fillDigits(IntPart, inputOperand, 0, pointPos == string::npos ? inputOperand.size() : pointPos);
+
+	// Обработка дробной части (если есть)
+	if (pointPos != string::npos) {
+		fillDigits(FractPart, inputOperand, pointPos + 1, inputOperand.size());
+		if (FractPart.empty()) FractPart.push_back(0); // если дробная часть отсутствует после точки
 	}
 	else {
-		// Заполняем IntPart — все цифры до точки
-		for (size_t i = 0; i < pointPos; ++i) {
-			char ch = inputOperand[i];
-			if (ch >= '0' && ch <= '9') {
-				IntPart.push_back(ch - '0');
-			}
-		}
+		FractPart.push_back(0); // если точки не было, дробная часть — [0]
+	}
+}
 
-		// Заполняем FractPart — все цифры после точки
-		for (size_t i = pointPos + 1; i < inputOperand.size(); ++i) {
-			char ch = inputOperand[i];
-			if (ch >= '0' && ch <= '9') {
-				FractPart.push_back(ch - '0');
-			}
+void LongFloatNumber::fillDigits(vector<int>& vec, const string& str, int from, int to) {
+	// Проходим по символам строки str от позиции from до позиции to (не включая to)
+	for (int i = from; i < to; ++i) {
+		char ch = str[i]; // Берём текущий символ
+		// Если символ является цифрой ('0'..'9')
+		if (ch >= '0' && ch <= '9') {
+			vec.push_back(ch - '0'); // Преобразуем символ в число и добавляем в вектор
 		}
 	}
 }
 /// Оператор сложения двух LongFloatNumber.
 /// Складывает два числа поразрядно: сначала дробные части, затем целые.
-/// Корректно учитывает перенос (carry) между частями.
+/// Учитывает перенос (carry) между частями.
 /// Результат возвращается как новый LongFloatNumber.
 LongFloatNumber LongFloatNumber::operator+(const LongFloatNumber& addends) const {
 	LongFloatNumber result;
@@ -91,10 +94,8 @@ LongFloatNumber LongFloatNumber::operator+(const LongFloatNumber& addends) const
 
 
 /// Оператор вычитания для LongFloatNumber.
-/// Выполняет вычитание поразрядно: сначала дробные части, затем целые.
-/// Корректно обрабатывает заимствование (borrow) между разрядами.
-/// Результат возвращается как новый LongFloatNumber.
-/// Важно: функция не проверяет, что уменьшаемое больше вычитаемого (вычитание по модулю).
+/// Выполняет вычитание (по модулю) поразрядно: сначала дробные части, затем целые.
+/// Обрабатывает заимствование (borrow) между разрядами.
 LongFloatNumber LongFloatNumber::operator-(const LongFloatNumber& subtrahend) const {
 	LongFloatNumber result;
 
@@ -155,11 +156,7 @@ LongFloatNumber LongFloatNumber::operator-(const LongFloatNumber& subtrahend) co
 
 
 /// Оператор умножения для LongFloatNumber.
-/// Переводит оба числа во вектор цифр без точки (целое и дробное вместе),
-/// умножает их "в столбик" (поразрядно, как на бумаге), 
-/// а затем правильно отделяет целую и дробную части в результате.
-/// \param factor — второй множитель (LongFloatNumber)
-/// \return новый LongFloatNumber — результат умножения
+/// Переводит оба числа во вектор цифр без точки (целое и дробное вместе), умножает их "в столбик" (поразрядно, как на бумаге), а затем правильно отделяет целую и дробную части в результате.
 LongFloatNumber LongFloatNumber::operator*(const LongFloatNumber& factor) const {
 	LongFloatNumber result;
 
@@ -226,9 +223,7 @@ LongFloatNumber LongFloatNumber::operator*(const LongFloatNumber& factor) const 
 
 /// Оператор деления для LongFloatNumber.
 /// Делит два числа с плавающей точкой поразрядно, реализуя "деление в столбик" с заданной точностью.
-/// Корректно масштабирует делимое для получения нужного количества знаков после запятой.
-/// \param divisor — делитель (LongFloatNumber)
-/// \return новый LongFloatNumber — результат деления с требуемой точностью
+/// Масштабирует делимое для получения нужного количества знаков после запятой.
 LongFloatNumber LongFloatNumber::operator/(const LongFloatNumber& divisor) const {
 	LongFloatNumber result;
 
@@ -246,18 +241,23 @@ LongFloatNumber LongFloatNumber::operator/(const LongFloatNumber& divisor) const
 	vector<int> rightOp = IntPartRightOp;
 	rightOp.insert(rightOp.end(), FractPartRightOp.begin(), FractPartRightOp.end());
 
+	// --- Масштабируем делитель ---
+	int scaleDivisor = (int)FractPartLeftOp.size() - (int)FractPartRightOp.size();
+	if (scaleDivisor > 0) {
+		rightOp.insert(rightOp.end(), scaleDivisor - 1, 0); // Добавляем нули к делителю
+
+	}
 	// --- Масштабируем делимое ---
 	// Добавляем справа столько нулей, чтобы компенсировать разницу дробных частей и обеспечить нужную точность
 	int scale = digitsAfterDot + (int)FractPartRightOp.size() - (int)FractPartLeftOp.size();
 	if (scale > 0) {
 		leftOp.insert(leftOp.end(), scale, 0);
+		
 	}
 
 	// Удаляем ведущие нули в обоих операндах (если есть)
-	while (leftOp.size() > 1 && leftOp[0] == 0)
-		leftOp.erase(leftOp.begin());
-	while (rightOp.size() > 1 && rightOp[0] == 0)
-		rightOp.erase(rightOp.begin());
+	removeLeadingZeros(leftOp);
+	removeLeadingZeros(rightOp);
 
 	vector<int> quotient;  // Цифры результата (ответа)
 	vector<int> remainder; // Остаток на каждом шаге деления
@@ -271,8 +271,7 @@ LongFloatNumber LongFloatNumber::operator/(const LongFloatNumber& divisor) const
 	for (int digit : leftOp) {
 		// Добавляем очередную цифру к остатку
 		remainder.push_back(digit);
-		while (remainder.size() > 1 && remainder[0] == 0)
-			remainder.erase(remainder.begin());
+		removeLeadingZeros(remainder);
 
 		// Подбираем максимально возможную цифру частного на текущем разряде
 		int lo = 0, hi = 9, x = 0;
@@ -284,20 +283,8 @@ LongFloatNumber LongFloatNumber::operator/(const LongFloatNumber& divisor) const
 			vector<int> product = productRes.IntPart;
 
 			// Сравниваем остаток с текущим произведением: remainder >= rightOp * mid
-			bool isGreaterOrEqual;
-			if (remainder.size() != product.size()) {
-				isGreaterOrEqual = remainder.size() > product.size();
-			}
-			else {
-				isGreaterOrEqual = true;
-				for (size_t i = 0; i < remainder.size(); ++i) {
-					if (remainder[i] != product[i]) {
-						isGreaterOrEqual = remainder[i] > product[i];
-						break;
-					}
-				}
-			}
-			if (isGreaterOrEqual) {
+		
+			if (isGreaterOrEqual(remainder, product)) {
 				x = mid;
 				lo = mid + 1;
 			}
@@ -352,12 +339,27 @@ LongFloatNumber LongFloatNumber::operator/(const LongFloatNumber& divisor) const
 	return result;
 }
 
+/// Последовательно удаляет первые элементы вектора, пока они равны нулю, но оставляет хотя бы одну цифру.
+/// Используется для корректного представления числа без лишних ведущих нулей.
+void LongFloatNumber::removeLeadingZeros(vector<int>& num) const {
+	while (num.size() > 1 && num[0] == 0)
+		num.erase(num.begin());
+}
+
+/// Определяет, больше или равно первое число(firstNum) второму(secondNum).
+/// Сравнение производится поразрядно, начиная со старших разрядов.
+bool LongFloatNumber::isGreaterOrEqual(const vector<int>& firstNum, const vector<int>& secondNum) const {
+	if (firstNum.size() != secondNum.size()) return firstNum.size() > secondNum.size();
+	for (size_t i = 0; i < firstNum.size(); ++i) {
+		if (firstNum[i] != secondNum[i]) return firstNum[i] > secondNum[i];
+	}
+	return true; // равно
+}
+
 
 /// Оператор возведения в целую степень для LongFloatNumber.
 /// Использует быстрый (биномиальный) алгоритм возведения в степень ("быстрое возведение в степень").
-/// Корректно обрабатывает только целые показатели степени (из строки в int).
-/// \param exponent — показатель степени (LongFloatNumber, рассматривается как int)
-/// \return новый LongFloatNumber — результат возведения в степень
+/// Обрабатывает только целые показатели степени (из строки в int).
 LongFloatNumber LongFloatNumber::operator^(const LongFloatNumber& exponent) const {
 	LongFloatNumber result("1.0"); // Начинаем с единицы
 
@@ -386,6 +388,7 @@ LongFloatNumber& LongFloatNumber::operator=(const LongFloatNumber& other) {
 		this->resultStr = other.resultStr;
 		this->IntPart = other.IntPart;
 		this->FractPart = other.FractPart;
+		this->precision = other.precision;
 	}
 	return *this;
 }
@@ -402,34 +405,32 @@ void LongFloatNumber::setPrecision(const int& precision) {
 /// Преобразует раздельные векторы целой и дробной частей LongFloatNumber в строковое представление.
 /// Обрезает незначащие нули: ведущие нули в целой части и хвостовые (trailing) нули в дробной.
 /// Если дробная часть полностью отсутствует — после точки записывается '0'.
-/// \param input — объект LongFloatNumber для преобразования
-/// \return строка в формате "123.45" или "0.0"
 string LongFloatNumber::vectorToString(const LongFloatNumber& input) const {
 	string result;
 
-	vector<int> IntPart = input.IntPart;
-	vector<int> FractPart = input.FractPart;
+	vector<int> intPartCopy  = input.IntPart;
+	vector<int> fractPartCopy  = input.FractPart;
 
 	// Удаляем незначащие нули с конца дробной части
-	while (!FractPart.empty() && FractPart.back() == 0) {
-		FractPart.pop_back();
+	while (!fractPartCopy.empty() && fractPartCopy .back() == 0) {
+		fractPartCopy .pop_back();
 	}
 
 	// Удаляем ведущие нули из целой части (оставляем хотя бы одну цифру)
-	while (IntPart.size() > 1 && IntPart[0] == 0) {
-		IntPart.erase(IntPart.begin());
+	while (intPartCopy .size() > 1 && intPartCopy [0] == 0) {
+		intPartCopy .erase(intPartCopy .begin());
 	}
 
 	// Добавляем целую часть в результат
-	for (int d : IntPart) {
+	for (int d : intPartCopy ) {
 		result += '0' + d;
 	}
 
 	result += '.'; // Добавляем разделитель дробной части
 
 	// Добавляем дробную часть (если есть хотя бы одна цифра)
-	if (!FractPart.empty()) {
-		for (int d : FractPart) {
+	if (!fractPartCopy .empty()) {
+		for (int d : fractPartCopy ) {
 			result += '0' + d;
 		}
 	}

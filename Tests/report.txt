@@ -1,0 +1,100 @@
+TESTING REPORT MATHOPERATIONSWITHLONGFLOATNUMBERS
+06.03.2026   5:10:35,30
+
+ 
+ERROR TESTS
+
+--- Error Test 1: Input file not found 
+-- Input file: Input\error1.txt 
+
+- Console output: 
+Неверно указан файл с входными данными. Возможно, файл не существует.
+Указанный путь входного файла:
+'Input\error1.txt'.
+
+- Output file not created. 
+
+ 
+--- Error Test 2: Input file is empty 
+-- Input file: Input\error2.txt 
+
+- Console output: 
+На входе должно быть ровно два операнда для всех операций, кроме деления и возведения в отрицательную степень.
+
+- Output file not created. 
+
+ 
+--- Error Test 3: More than one line in input file 
+-- Input file: Input\error3.txt 
+
+- Console output: 
+Программа принимает на вход файлы, содержащие только одну строку. Разместите каждую строку в отдельном файле.
+
+- Output file not created. 
+
+ 
+--- Error Test 4: Too many tokens in string 
+-- Input file: Input\error4.txt 
+
+- Console output: 
+На входе должно быть ровно два операнда для всех операций, кроме деления и возведения в отрицательную степень.
+
+- Output file not created. 
+
+ 
+--- Error Test 5: Invalid input format 
+-- Input file: Input\error5.txt 
+
+- Console output: 
+Операнд 'dfsdjsdf.4..5' не является дробным числом, в котором целая и дробная части — натуральные числа – разделяются точкой, а суммарное количество цифр числа должно быть не меньше 1 и не больше 200.
+
+- Output file not created. 
+
+ 
+--- Error Test 6: Operands not float 
+-- Input file: Input\error6.txt 
+
+- Console output: 
+Операнд '3.0q' не является дробным числом, в котором целая и дробная части — натуральные числа – разделяются точкой, а суммарное количество цифр числа должно быть не меньше 1 и не больше 200.
+
+- Output file not created. 
+
+ 
+--- Error Test 7: Exponent out of range 
+-- Input file: Input\error7.txt 
+
+- Console output: 
+Показатель степени '2.0' должен быть целым числом в диапазоне от -100 до 100.
+
+- Output file not created. 
+
+ 
+--- Error Test 8: Precision out of range 
+-- Input file: Input\error8.txt 
+
+- Console output: 
+Количество знаков после запятой частного '101' должно быть целым числом в диапазоне от 0 до 100.
+
+- Output file not created. 
+
+ 
+--- Error Test 9: Division by zero 
+-- Input file: Input\error9.txt 
+
+- Console output: 
+Деление на ноль запрещено!
+
+- Output file not created. 
+
+ 
+--- Error Test 10: Unsupported operator 
+-- Input file: Input\error10.txt 
+
+- Console output: 
+Оператор '@' не поддерживается. Для объявления оператора используйте следующие обозначения:
+Операция сложения - '+'
+Операция вычитания - '-'
+Операция умножения - '*'
+Операция деления - '/'
+Операция возведении в степень - '^'
+^C

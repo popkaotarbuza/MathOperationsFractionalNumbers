@@ -1,0 +1,753 @@
+                      Report Banner - Edit rsm.cfg File
+
+           Resource Standard Metrics (TM) for C, C++, C# and Java
+                   Version 7.75 - mSquaredTechnologies.com
+
+  License Type: Shareware Evaluation License
+  Licensed To : Shareware End User - Distribute Freely
+  License No. : SW1380                          License Date: Dec 05, 1998
+  Build Date  : Sep  2 2009                         Run Date: Jun 21, 2025
+  (C)1996-2009 M Squared Technologies LLC
+  ________________________________________________________________________
+
+  License File: C:\Program Files (x86)\MSquared\M2 RSM\rsm.lic
+  Config. File: C:\Program Files (x86)\MSquared\M2 RSM\rsm.cfg
+  Command Line: -OC:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\
+                Documents\output.txt -c -FC:\Users\Pavel Litvinov\Desktop\
+                Litvinov_PK_PrIn_268_43\MathOperationsWithLongFloatNumbers
+                \MathOperationsWithLongFloatNumbers\rsm_file_list.lst 
+                           ~~ Function Metrics ~~
+                          ~~ Complexity Analysis ~~
+
+  File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\MathOperat
+        ionsWithLongFloatNumbers\MathOperationsWithLongFloatNumbers\Error.
+        h
+  ________________________________________________________________________
+
+  ------------------------------------------------------------------------
+
+                          ~~ Total File Summary ~~
+
+  LOC 27       eLOC 25       lLOC 7        Comment 36       Lines       56
+  ________________________________________________________________________
+  End of File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\Mat
+               hOperationsWithLongFloatNumbers\MathOperationsWithLongFloat
+               Numbers\Error.h
+
+
+  File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\MathOperat
+        ionsWithLongFloatNumbers\MathOperationsWithLongFloatNumbers\Expres
+        sion.h
+  ________________________________________________________________________
+
+  Inline Function: Expression::getTypeOper
+  Parameters: () Non-ANSI Parameter Construct
+  Complexity   Param 1       Return 1      Cyclo Vg 1       Total        3
+  LOC 1        eLOC 1        lLOC 1        Comment 8        Lines        1
+
+  Inline Function: Expression::getFirstOperand
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 1        eLOC 1        lLOC 1        Comment 8        Lines        1
+
+  Inline Function: Expression::getSecondOperand
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 1        eLOC 1        lLOC 1        Comment 8        Lines        1
+
+  Inline Function: Expression::getPrecision
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 1        eLOC 1        lLOC 1        Comment 8        Lines        1
+
+  ------------------------------------------------------------------------
+
+                          ~~ Total File Summary ~~
+
+  LOC 59       eLOC 55       lLOC 33       Comment 149      Lines      218
+  ------------------------------------------------------------------------
+
+                        ~~ File Functional Summary ~~
+
+  File Function Count....:          4
+  Total Function LOC.....:          4  Total Function Pts LOC :        0.0
+  Total Function eLOC....:          4  Total Function Pts eLOC:        0.0
+  Total Function lLOC....:          4  Total Function Pts lLOC:        0.0
+  Total Function Params .:          1  Total Function Return .:          4
+  Total Cyclo Complexity :          4  Total Function Complex.:          9
+         ------     -----     -----     ------     ------     -----       
+  Max Function LOC ......:          1  Average Function LOC ..:       1.00
+  Max Function eLOC .....:          1  Average Function eLOC .:       1.00
+  Max Function lLOC .....:          1  Average Function lLOC .:       1.00
+         ------     -----     -----     ------     ------     -----       
+  Max Function Parameters:          1  Avg Function Parameters:       0.25
+  Max Function Returns ..:          1  Avg Function Returns ..:       1.00
+  Max Interface Complex. :          2  Avg Interface Complex. :       1.25
+  Max Cyclomatic Complex.:          1  Avg Cyclomatic Complex.:       1.00
+  Max Total Complexity ..:          3  Avg Total Complexity ..:       2.25
+  ________________________________________________________________________
+  End of File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\Mat
+               hOperationsWithLongFloatNumbers\MathOperationsWithLongFloat
+               Numbers\Expression.h
+
+
+  File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\MathOperat
+        ionsWithLongFloatNumbers\MathOperationsWithLongFloatNumbers\LongFl
+        oatNumber.h
+  ________________________________________________________________________
+
+  Inline Function: LongFloatNumber::LongFloatNumber
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 1        eLOC 1        lLOC 0        Comment 3        Lines        1
+
+  Inline Function: LongFloatNumber::getIntPart
+  Parameters: () Non-ANSI Parameter Construct
+  Complexity   Param 1       Return 1      Cyclo Vg 1       Total        3
+  LOC 3        eLOC 2        lLOC 1        Comment 8        Lines        3
+
+  Inline Function: LongFloatNumber::getFractPart
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 3        eLOC 2        lLOC 1        Comment 8        Lines        3
+
+  Inline Function: LongFloatNumber::setIntPart
+  Parameters: (const vector<int>& IntPart)
+  Complexity   Param 1       Return 1      Cyclo Vg 1       Total        3
+  LOC 3        eLOC 2        lLOC 1        Comment 8        Lines        3
+
+  Inline Function: LongFloatNumber::setFractPart
+  Parameters: (const vector<int>& FractPart)
+  Complexity   Param 1       Return 1      Cyclo Vg 1       Total        3
+  LOC 3        eLOC 2        lLOC 1        Comment 8        Lines        3
+
+  ------------------------------------------------------------------------
+
+                          ~~ Total File Summary ~~
+
+  LOC 42       eLOC 37       lLOC 24       Comment 109      Lines      169
+  ------------------------------------------------------------------------
+
+                        ~~ File Functional Summary ~~
+
+  File Function Count....:          5
+  Total Function LOC.....:         13  Total Function Pts LOC :        0.0
+  Total Function eLOC....:          9  Total Function Pts eLOC:        0.0
+  Total Function lLOC....:          4  Total Function Pts lLOC:        0.0
+  Total Function Params .:          3  Total Function Return .:          5
+  Total Cyclo Complexity :          5  Total Function Complex.:         13
+         ------     -----     -----     ------     ------     -----       
+  Max Function LOC ......:          3  Average Function LOC ..:       2.60
+  Max Function eLOC .....:          2  Average Function eLOC .:       1.80
+  Max Function lLOC .....:          1  Average Function lLOC .:       0.80
+         ------     -----     -----     ------     ------     -----       
+  Max Function Parameters:          1  Avg Function Parameters:       0.60
+  Max Function Returns ..:          1  Avg Function Returns ..:       1.00
+  Max Interface Complex. :          2  Avg Interface Complex. :       1.60
+  Max Cyclomatic Complex.:          1  Avg Cyclomatic Complex.:       1.00
+  Max Total Complexity ..:          3  Avg Total Complexity ..:       2.60
+  ________________________________________________________________________
+  End of File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\Mat
+               hOperationsWithLongFloatNumbers\MathOperationsWithLongFloat
+               Numbers\LongFloatNumber.h
+
+
+  File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\MathOperat
+        ionsWithLongFloatNumbers\MathOperationsWithLongFloatNumbers\Error.
+        cpp
+  ________________________________________________________________________
+
+  Function: Error::Error
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 2        eLOC 1        lLOC 0        Comment 0        Lines        2
+
+  Function: Error::getErrorMessage
+  Parameters: (ErrorType errorType, const string& errorAttribute)
+  Complexity   Param 2       Return 13     Cyclo Vg 13      Total       28
+  LOC 30       eLOC 28       lLOC 13       Comment 0        Lines       40
+
+  ------------------------------------------------------------------------
+
+                          ~~ Total File Summary ~~
+
+  LOC 34       eLOC 31       lLOC 14       Comment 4        Lines       51
+  ------------------------------------------------------------------------
+
+                        ~~ File Functional Summary ~~
+
+  File Function Count....:          2
+  Total Function LOC.....:         32  Total Function Pts LOC :        0.6
+  Total Function eLOC....:         29  Total Function Pts eLOC:        0.6
+  Total Function lLOC....:         13  Total Function Pts lLOC:        0.3
+  Total Function Params .:          2  Total Function Return .:         14
+  Total Cyclo Complexity :         14  Total Function Complex.:         30
+         ------     -----     -----     ------     ------     -----       
+  Max Function LOC ......:         30  Average Function LOC ..:      16.00
+  Max Function eLOC .....:         28  Average Function eLOC .:      14.50
+  Max Function lLOC .....:         13  Average Function lLOC .:       6.50
+         ------     -----     -----     ------     ------     -----       
+  Max Function Parameters:          2  Avg Function Parameters:       1.00
+  Max Function Returns ..:         13  Avg Function Returns ..:       7.00
+  Max Interface Complex. :         15  Avg Interface Complex. :       8.00
+  Max Cyclomatic Complex.:         13  Avg Cyclomatic Complex.:       7.00
+  Max Total Complexity ..:         28  Avg Total Complexity ..:      15.00
+  ________________________________________________________________________
+  End of File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\Mat
+               hOperationsWithLongFloatNumbers\MathOperationsWithLongFloat
+               Numbers\Error.cpp
+
+
+  File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\MathOperat
+        ionsWithLongFloatNumbers\MathOperationsWithLongFloatNumbers\Expres
+        sion.cpp
+  ________________________________________________________________________
+
+  Function: Expression::Expression
+  Parameters: (const string& inputStr)
+  Complexity   Param 1       Return 6      Cyclo Vg 14      Total       21
+  LOC 29       eLOC 21       lLOC 13       Comment 7        Lines       40
+
+  Function: Expression::calculateExpr
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 6       Total        7
+  LOC 27       eLOC 22       lLOC 15       Comment 14       Lines       42
+
+  Function: Expression::compareOperands
+  Parameters: ()
+  Complexity   Param 0       Return 7      Cyclo Vg 11      Total       18
+  LOC 54       eLOC 41       lLOC 28       Comment 15       Lines       77
+
+  Function: Expression::getErrorType
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 3        eLOC 2        lLOC 1        Comment 0        Lines        3
+
+  Function: Expression::getErrorAttribute
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 3        eLOC 2        lLOC 1        Comment 0        Lines        3
+
+  Function: Expression::isFloatNumberValid
+  Parameters: (const string& operand)
+  Complexity   Param 1       Return 4      Cyclo Vg 6       Total       11
+  LOC 11       eLOC 8        lLOC 5        Comment 7        Lines       17
+
+  Function: Expression::validateDivision
+  Parameters: (const vector<string>& tokens)
+  Complexity   Param 1       Return 5      Cyclo Vg 6       Total       12
+  LOC 26       eLOC 21       lLOC 16       Comment 2        Lines       30
+
+  Function: Expression::validateExponentBase
+  Parameters: (const vector<string>& tokens)
+  Complexity   Param 1       Return 5      Cyclo Vg 9       Total       15
+  LOC 29       eLOC 24       lLOC 19       Comment 7        Lines       36
+
+  Function: Expression::validateExponentPrecision
+  Parameters: (const vector<string>& tokens)
+  Complexity   Param 1       Return 5      Cyclo Vg 8       Total       14
+  LOC 29       eLOC 21       lLOC 12       Comment 4        Lines       31
+
+  Function: Expression::parseInputStrToTokens
+  Parameters: (vector<string>& tokens, const string& inputStr)
+  Complexity   Param 2       Return 3      Cyclo Vg 6       Total       11
+  LOC 29       eLOC 24       lLOC 19       Comment 6        Lines       42
+
+  Function: Expression::performAddition
+  Parameters: (const LongFloatNumber& firstOp, const LongFloatNumber& seco
+              ndOp, string resultStr, int cmp)
+  Complexity   Param 4       Return 1      Cyclo Vg 13      Total       18
+  LOC 34       eLOC 23       lLOC 12       Comment 8        Lines       38
+
+  Function: Expression::performSubtraction
+  Parameters: (const LongFloatNumber& firstOp, const LongFloatNumber& seco
+              ndOp, string resultStr, int cmp)
+  Complexity   Param 4       Return 1      Cyclo Vg 3       Total        8
+  LOC 13       eLOC 9        lLOC 5        Comment 4        Lines       16
+
+  Function: Expression::performMultiplication
+  Parameters: (const LongFloatNumber& firstOp, const LongFloatNumber& seco
+              ndOp, string resultStr)
+  Complexity   Param 3       Return 1      Cyclo Vg 5       Total        9
+  LOC 7        eLOC 5        lLOC 3        Comment 3        Lines        9
+
+  Function: Expression::performDivision
+  Parameters: (LongFloatNumber& firstOp, const LongFloatNumber& secondOp, 
+              string resultStr)
+  Complexity   Param 3       Return 1      Cyclo Vg 5       Total        9
+  LOC 8        eLOC 6        lLOC 4        Comment 3        Lines       10
+
+  Function: Expression::performExponentiation
+  Parameters: (const LongFloatNumber& firstOp, const LongFloatNumber& seco
+              ndOp, string resultStr)
+  Complexity   Param 3       Return 1      Cyclo Vg 4       Total        8
+  LOC 14       eLOC 11       lLOC 8        Comment 5        Lines       21
+
+  ------------------------------------------------------------------------
+
+                          ~~ Total File Summary ~~
+
+  LOC 320      eLOC 244      lLOC 161      Comment 89       Lines      449
+  ------------------------------------------------------------------------
+
+                        ~~ File Functional Summary ~~
+
+  File Function Count....:         15
+  Total Function LOC.....:        316  Total Function Pts LOC :        6.0
+  Total Function eLOC....:        240  Total Function Pts eLOC:        4.6
+  Total Function lLOC....:        161  Total Function Pts lLOC:        3.0
+  Total Function Params .:         24  Total Function Return .:         43
+  Total Cyclo Complexity :         98  Total Function Complex.:        165
+         ------     -----     -----     ------     ------     -----       
+  Max Function LOC ......:         54  Average Function LOC ..:      21.07
+  Max Function eLOC .....:         41  Average Function eLOC .:      16.00
+  Max Function lLOC .....:         28  Average Function lLOC .:      10.73
+         ------     -----     -----     ------     ------     -----       
+  Max Function Parameters:          4  Avg Function Parameters:       1.60
+  Max Function Returns ..:          7  Avg Function Returns ..:       2.87
+  Max Interface Complex. :         11  Avg Interface Complex. :       4.47
+  Max Cyclomatic Complex.:         14  Avg Cyclomatic Complex.:       6.53
+  Max Total Complexity ..:         21  Avg Total Complexity ..:      11.00
+  ________________________________________________________________________
+  End of File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\Mat
+               hOperationsWithLongFloatNumbers\MathOperationsWithLongFloat
+               Numbers\Expression.cpp
+
+
+  File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\MathOperat
+        ionsWithLongFloatNumbers\MathOperationsWithLongFloatNumbers\LongFl
+        oatNumber.cpp
+  ________________________________________________________________________
+
+  Function: LongFloatNumber::LongFloatNumber
+  Parameters: (const string& inputOperand)
+  Complexity   Param 1       Return 1      Cyclo Vg 4       Total        6
+  LOC 11       eLOC 7        lLOC 5        Comment 5        Lines       16
+
+  Function: LongFloatNumber::fillDigits
+  Parameters: (vector<int>& vec, const string& str, int from, int to)
+  Complexity   Param 4       Return 1      Cyclo Vg 4       Total        9
+  LOC 8        eLOC 5        lLOC 3        Comment 4        Lines       10
+
+  Function: LongFloatNumber::operator+
+  Parameters: (const LongFloatNumber& addends)
+  Complexity   Param 1       Return 1      Cyclo Vg 8       Total       10
+  LOC 31       eLOC 27       lLOC 25       Comment 14       Lines       50
+
+  Function: LongFloatNumber::operator-
+  Parameters: (const LongFloatNumber& subtrahend)
+  Complexity   Param 1       Return 1      Cyclo Vg 9       Total       11
+  LOC 40       eLOC 33       lLOC 28       Comment 14       Lines       57
+
+  Function: LongFloatNumber::operator*
+  Parameters: (const LongFloatNumber& factor)
+  Complexity   Param 1       Return 1      Cyclo Vg 7       Total        9
+  LOC 42       eLOC 35       lLOC 31       Comment 13       Lines       63
+
+  Function: LongFloatNumber::operator/
+  Parameters: (const LongFloatNumber& divisor)
+  Complexity   Param 1       Return 1      Cyclo Vg 10      Total       12
+  LOC 74       eLOC 63       lLOC 51       Comment 28       Lines      114
+
+  Function: LongFloatNumber::removeLeadingZeros
+  Parameters: (vector<int>& num)
+  Complexity   Param 1       Return 1      Cyclo Vg 3       Total        5
+  LOC 4        eLOC 3        lLOC 1        Comment 2        Lines        4
+
+  Function: LongFloatNumber::isGreaterOrEqual
+  Parameters: (const vector<int>& firstNum, const vector<int>& secondNum)
+  Complexity   Param 2       Return 3      Cyclo Vg 4       Total        9
+  LOC 7        eLOC 5        lLOC 4        Comment 3        Lines        7
+
+  Function: LongFloatNumber::operator^
+  Parameters: (const LongFloatNumber& exponent)
+  Complexity   Param 1       Return 1      Cyclo Vg 3       Total        5
+  LOC 14       eLOC 11       lLOC 8        Comment 9        Lines       21
+
+  Function: LongFloatNumber::operator=
+  Parameters: (const LongFloatNumber& other)
+  Complexity   Param 1       Return 1      Cyclo Vg 2       Total        4
+  LOC 9        eLOC 7        lLOC 5        Comment 0        Lines        9
+
+  Function: LongFloatNumber::getResult
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 3        eLOC 2        lLOC 1        Comment 0        Lines        3
+
+  Function: LongFloatNumber::setPrecision
+  Parameters: (const int& precision)
+  Complexity   Param 1       Return 1      Cyclo Vg 1       Total        3
+  LOC 3        eLOC 2        lLOC 1        Comment 0        Lines        3
+
+  Function: LongFloatNumber::vectorToString
+  Parameters: (const LongFloatNumber& input)
+  Complexity   Param 1       Return 1      Cyclo Vg 8       Total       10
+  LOC 24       eLOC 17       lLOC 8        Comment 9        Lines       35
+
+  ------------------------------------------------------------------------
+
+                          ~~ Total File Summary ~~
+
+  LOC 275      eLOC 222      lLOC 171      Comment 105      Lines      442
+  ------------------------------------------------------------------------
+
+                        ~~ File Functional Summary ~~
+
+  File Function Count....:         13
+  Total Function LOC.....:        270  Total Function Pts LOC :        5.2
+  Total Function eLOC....:        217  Total Function Pts eLOC:        4.2
+  Total Function lLOC....:        171  Total Function Pts lLOC:        3.2
+  Total Function Params .:         16  Total Function Return .:         15
+  Total Cyclo Complexity :         64  Total Function Complex.:         95
+         ------     -----     -----     ------     ------     -----       
+  Max Function LOC ......:         74  Average Function LOC ..:      20.77
+  Max Function eLOC .....:         63  Average Function eLOC .:      16.69
+  Max Function lLOC .....:         51  Average Function lLOC .:      13.15
+         ------     -----     -----     ------     ------     -----       
+  Max Function Parameters:          4  Avg Function Parameters:       1.23
+  Max Function Returns ..:          3  Avg Function Returns ..:       1.15
+  Max Interface Complex. :          7  Avg Interface Complex. :       2.38
+  Max Cyclomatic Complex.:         10  Avg Cyclomatic Complex.:       4.92
+  Max Total Complexity ..:         12  Avg Total Complexity ..:       7.31
+  ________________________________________________________________________
+  End of File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\Mat
+               hOperationsWithLongFloatNumbers\MathOperationsWithLongFloat
+               Numbers\LongFloatNumber.cpp
+
+
+  File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\MathOperat
+        ionsWithLongFloatNumbers\MathOperationsWithLongFloatNumbers\main.c
+        pp
+  ________________________________________________________________________
+
+  Function: readTXTfile
+  Parameters: (string& inputStr, const string& inputFilePath, ErrorType& e
+              rrorType, string& errorAttribute)
+  Complexity   Param 4       Return 3      Cyclo Vg 4       Total       11
+  LOC 24       eLOC 20       lLOC 16       Comment 11       Lines       31
+
+  Function: generateOutputTXTfile
+  Parameters: (const string& inputStr, const string& outputFilePath, Error
+              Type& errorType, string& errorAttribute)
+  Complexity   Param 4       Return 3      Cyclo Vg 3       Total       10
+  LOC 19       eLOC 16       lLOC 13       Comment 12       Lines       26
+
+  Function: main
+  Parameters: (int argc, char* argv[])
+  Complexity   Param 2       Return 3      Cyclo Vg 4       Total        9
+  LOC 20       eLOC 17       lLOC 13       Comment 14       Lines       28
+
+  ------------------------------------------------------------------------
+
+                          ~~ Total File Summary ~~
+
+  LOC 68       eLOC 58       lLOC 42       Comment 60       Lines      146
+  ------------------------------------------------------------------------
+
+                        ~~ File Functional Summary ~~
+
+  File Function Count....:          3
+  Total Function LOC.....:         63  Total Function Pts LOC :        1.3
+  Total Function eLOC....:         53  Total Function Pts eLOC:        1.1
+  Total Function lLOC....:         42  Total Function Pts lLOC:        0.8
+  Total Function Params .:         10  Total Function Return .:          9
+  Total Cyclo Complexity :         11  Total Function Complex.:         30
+         ------     -----     -----     ------     ------     -----       
+  Max Function LOC ......:         24  Average Function LOC ..:      21.00
+  Max Function eLOC .....:         20  Average Function eLOC .:      17.67
+  Max Function lLOC .....:         16  Average Function lLOC .:      14.00
+         ------     -----     -----     ------     ------     -----       
+  Max Function Parameters:          4  Avg Function Parameters:       3.33
+  Max Function Returns ..:          3  Avg Function Returns ..:       3.00
+  Max Interface Complex. :          7  Avg Interface Complex. :       6.33
+  Max Cyclomatic Complex.:          4  Avg Cyclomatic Complex.:       3.67
+  Max Total Complexity ..:         11  Avg Total Complexity ..:      10.00
+  ________________________________________________________________________
+  End of File: C:\Users\Pavel Litvinov\Desktop\Litvinov_PK_PrIn_268_43\Mat
+               hOperationsWithLongFloatNumbers\MathOperationsWithLongFloat
+               Numbers\main.cpp
+
+
+  ------------------------------------------------------------------------
+
+                     ~~ Project Analysis For 7 Files ~~
+
+  ------------------------------------------------------------------------
+
+                         ~~ Total Project Summary ~~
+
+  LOC 825      eLOC 672      lLOC 452      Comment 552      Lines     1531
+  Average per File, metric/7 files
+  LOC 117      eLOC 96       lLOC 64       Comment 78       Lines      218
+
+  ------------------------------------------------------------------------
+
+                      ~~ Project Functional Metrics ~~
+
+  Function: Expression::getTypeOper
+  Parameters: () Non-ANSI Parameter Construct
+  Complexity   Param 1       Return 1      Cyclo Vg 1       Total        3
+  LOC 1        eLOC 1        lLOC 1        Comment 8        Lines        1
+
+  Function: Expression::getFirstOperand
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 1        eLOC 1        lLOC 1        Comment 8        Lines        1
+
+  Function: Expression::getSecondOperand
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 1        eLOC 1        lLOC 1        Comment 8        Lines        1
+
+  Function: Expression::getPrecision
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 1        eLOC 1        lLOC 1        Comment 8        Lines        1
+
+  Function: LongFloatNumber::LongFloatNumber
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 1        eLOC 1        lLOC 0        Comment 3        Lines        1
+
+  Function: LongFloatNumber::getIntPart
+  Parameters: () Non-ANSI Parameter Construct
+  Complexity   Param 1       Return 1      Cyclo Vg 1       Total        3
+  LOC 3        eLOC 2        lLOC 1        Comment 8        Lines        3
+
+  Function: LongFloatNumber::getFractPart
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 3        eLOC 2        lLOC 1        Comment 8        Lines        3
+
+  Function: LongFloatNumber::setIntPart
+  Parameters: (const vector<int>& IntPart)
+  Complexity   Param 1       Return 1      Cyclo Vg 1       Total        3
+  LOC 3        eLOC 2        lLOC 1        Comment 8        Lines        3
+
+  Function: LongFloatNumber::setFractPart
+  Parameters: (const vector<int>& FractPart)
+  Complexity   Param 1       Return 1      Cyclo Vg 1       Total        3
+  LOC 3        eLOC 2        lLOC 1        Comment 8        Lines        3
+
+  Function: Error::Error
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 2        eLOC 1        lLOC 0        Comment 0        Lines        2
+
+  Function: Error::getErrorMessage
+  Parameters: (ErrorType errorType, const string& errorAttribute)
+  Complexity   Param 2       Return 13     Cyclo Vg 13      Total       28
+  LOC 30       eLOC 28       lLOC 13       Comment 0        Lines       40
+
+  Function: Expression::Expression
+  Parameters: (const string& inputStr)
+  Complexity   Param 1       Return 6      Cyclo Vg 14      Total       21
+  LOC 29       eLOC 21       lLOC 13       Comment 7        Lines       40
+
+  Function: Expression::calculateExpr
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 6       Total        7
+  LOC 27       eLOC 22       lLOC 15       Comment 14       Lines       42
+
+  Function: Expression::compareOperands
+  Parameters: ()
+  Complexity   Param 0       Return 7      Cyclo Vg 11      Total       18
+  LOC 54       eLOC 41       lLOC 28       Comment 15       Lines       77
+
+  Function: Expression::getErrorType
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 3        eLOC 2        lLOC 1        Comment 0        Lines        3
+
+  Function: Expression::getErrorAttribute
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 3        eLOC 2        lLOC 1        Comment 0        Lines        3
+
+  Function: Expression::isFloatNumberValid
+  Parameters: (const string& operand)
+  Complexity   Param 1       Return 4      Cyclo Vg 6       Total       11
+  LOC 11       eLOC 8        lLOC 5        Comment 7        Lines       17
+
+  Function: Expression::validateDivision
+  Parameters: (const vector<string>& tokens)
+  Complexity   Param 1       Return 5      Cyclo Vg 6       Total       12
+  LOC 26       eLOC 21       lLOC 16       Comment 2        Lines       30
+
+  Function: Expression::validateExponentBase
+  Parameters: (const vector<string>& tokens)
+  Complexity   Param 1       Return 5      Cyclo Vg 9       Total       15
+  LOC 29       eLOC 24       lLOC 19       Comment 7        Lines       36
+
+  Function: Expression::validateExponentPrecision
+  Parameters: (const vector<string>& tokens)
+  Complexity   Param 1       Return 5      Cyclo Vg 8       Total       14
+  LOC 29       eLOC 21       lLOC 12       Comment 4        Lines       31
+
+  Function: Expression::parseInputStrToTokens
+  Parameters: (vector<string>& tokens, const string& inputStr)
+  Complexity   Param 2       Return 3      Cyclo Vg 6       Total       11
+  LOC 29       eLOC 24       lLOC 19       Comment 6        Lines       42
+
+  Function: Expression::performAddition
+  Parameters: (const LongFloatNumber& firstOp, const LongFloatNumber& seco
+              ndOp, string resultStr, int cmp)
+  Complexity   Param 4       Return 1      Cyclo Vg 13      Total       18
+  LOC 34       eLOC 23       lLOC 12       Comment 8        Lines       38
+
+  Function: Expression::performSubtraction
+  Parameters: (const LongFloatNumber& firstOp, const LongFloatNumber& seco
+              ndOp, string resultStr, int cmp)
+  Complexity   Param 4       Return 1      Cyclo Vg 3       Total        8
+  LOC 13       eLOC 9        lLOC 5        Comment 4        Lines       16
+
+  Function: Expression::performMultiplication
+  Parameters: (const LongFloatNumber& firstOp, const LongFloatNumber& seco
+              ndOp, string resultStr)
+  Complexity   Param 3       Return 1      Cyclo Vg 5       Total        9
+  LOC 7        eLOC 5        lLOC 3        Comment 3        Lines        9
+
+  Function: Expression::performDivision
+  Parameters: (LongFloatNumber& firstOp, const LongFloatNumber& secondOp, 
+              string resultStr)
+  Complexity   Param 3       Return 1      Cyclo Vg 5       Total        9
+  LOC 8        eLOC 6        lLOC 4        Comment 3        Lines       10
+
+  Function: Expression::performExponentiation
+  Parameters: (const LongFloatNumber& firstOp, const LongFloatNumber& seco
+              ndOp, string resultStr)
+  Complexity   Param 3       Return 1      Cyclo Vg 4       Total        8
+  LOC 14       eLOC 11       lLOC 8        Comment 5        Lines       21
+
+  Function: LongFloatNumber::LongFloatNumber
+  Parameters: (const string& inputOperand)
+  Complexity   Param 1       Return 1      Cyclo Vg 4       Total        6
+  LOC 11       eLOC 7        lLOC 5        Comment 5        Lines       16
+
+  Function: LongFloatNumber::fillDigits
+  Parameters: (vector<int>& vec, const string& str, int from, int to)
+  Complexity   Param 4       Return 1      Cyclo Vg 4       Total        9
+  LOC 8        eLOC 5        lLOC 3        Comment 4        Lines       10
+
+  Function: LongFloatNumber::operator+
+  Parameters: (const LongFloatNumber& addends)
+  Complexity   Param 1       Return 1      Cyclo Vg 8       Total       10
+  LOC 31       eLOC 27       lLOC 25       Comment 14       Lines       50
+
+  Function: LongFloatNumber::operator-
+  Parameters: (const LongFloatNumber& subtrahend)
+  Complexity   Param 1       Return 1      Cyclo Vg 9       Total       11
+  LOC 40       eLOC 33       lLOC 28       Comment 14       Lines       57
+
+  Function: LongFloatNumber::operator*
+  Parameters: (const LongFloatNumber& factor)
+  Complexity   Param 1       Return 1      Cyclo Vg 7       Total        9
+  LOC 42       eLOC 35       lLOC 31       Comment 13       Lines       63
+
+  Function: LongFloatNumber::operator/
+  Parameters: (const LongFloatNumber& divisor)
+  Complexity   Param 1       Return 1      Cyclo Vg 10      Total       12
+  LOC 74       eLOC 63       lLOC 51       Comment 28       Lines      114
+
+  Function: LongFloatNumber::removeLeadingZeros
+  Parameters: (vector<int>& num)
+  Complexity   Param 1       Return 1      Cyclo Vg 3       Total        5
+  LOC 4        eLOC 3        lLOC 1        Comment 2        Lines        4
+
+  Function: LongFloatNumber::isGreaterOrEqual
+  Parameters: (const vector<int>& firstNum, const vector<int>& secondNum)
+  Complexity   Param 2       Return 3      Cyclo Vg 4       Total        9
+  LOC 7        eLOC 5        lLOC 4        Comment 3        Lines        7
+
+  Function: LongFloatNumber::operator^
+  Parameters: (const LongFloatNumber& exponent)
+  Complexity   Param 1       Return 1      Cyclo Vg 3       Total        5
+  LOC 14       eLOC 11       lLOC 8        Comment 9        Lines       21
+
+  Function: LongFloatNumber::operator=
+  Parameters: (const LongFloatNumber& other)
+  Complexity   Param 1       Return 1      Cyclo Vg 2       Total        4
+  LOC 9        eLOC 7        lLOC 5        Comment 0        Lines        9
+
+  Function: LongFloatNumber::getResult
+  Parameters: ()
+  Complexity   Param 0       Return 1      Cyclo Vg 1       Total        2
+  LOC 3        eLOC 2        lLOC 1        Comment 0        Lines        3
+
+  Function: LongFloatNumber::setPrecision
+  Parameters: (const int& precision)
+  Complexity   Param 1       Return 1      Cyclo Vg 1       Total        3
+  LOC 3        eLOC 2        lLOC 1        Comment 0        Lines        3
+
+  Function: LongFloatNumber::vectorToString
+  Parameters: (const LongFloatNumber& input)
+  Complexity   Param 1       Return 1      Cyclo Vg 8       Total       10
+  LOC 24       eLOC 17       lLOC 8        Comment 9        Lines       35
+
+  Function: readTXTfile
+  Parameters: (string& inputStr, const string& inputFilePath, ErrorType& e
+              rrorType, string& errorAttribute)
+  Complexity   Param 4       Return 3      Cyclo Vg 4       Total       11
+  LOC 24       eLOC 20       lLOC 16       Comment 11       Lines       31
+
+  Function: generateOutputTXTfile
+  Parameters: (const string& inputStr, const string& outputFilePath, Error
+              Type& errorType, string& errorAttribute)
+  Complexity   Param 4       Return 3      Cyclo Vg 3       Total       10
+  LOC 19       eLOC 16       lLOC 13       Comment 12       Lines       26
+
+  Function: main
+  Parameters: (int argc, char* argv[])
+  Complexity   Param 2       Return 3      Cyclo Vg 4       Total        9
+  LOC 20       eLOC 17       lLOC 13       Comment 14       Lines       28
+
+  Total: Functions  
+  LOC 698      eLOC 552      lLOC 395      InCmp 146      CycloCmp     196
+  Function Points         FP(LOC) 12.8    FP(eLOC) 10.2   FP(lLOC)     7.3
+
+  ------------------------------------------------------------------------
+
+                      ~~ Project Functional Analysis ~~
+
+  Total Functions .......:         42  Total Physical Lines ..:        951
+  Total LOC .............:        698  Total Function Pts LOC :       12.8
+  Total eLOC ............:        552  Total Function Pts eLOC:       10.2
+  Total lLOC.............:        395  Total Function Pts lLOC:        7.3
+  Total Cyclomatic Comp. :        196  Total Interface Comp. .:        146
+  Total Parameters ......:         56  Total Return Points ...:         90
+  Total Comment Lines ...:        290  Total Blank Lines .....:        128
+         ------     -----     -----     ------     ------     -----       
+  Avg Physical Lines ....:      22.64
+  Avg LOC ...............:      16.62  Avg eLOC ..............:      13.14
+  Avg lLOC ..............:       9.40  Avg Cyclomatic Comp. ..:       4.67
+  Avg Interface Comp. ...:       3.48  Avg Parameters ........:       1.33
+  Avg Return Points .....:       2.14  Avg Comment Lines .....:       6.90
+         ------     -----     -----     ------     ------     -----       
+  Max LOC ...............:         74
+  Max eLOC ..............:         63  Max lLOC ..............:         51
+  Max Cyclomatic Comp. ..:         14  Max Interface Comp. ...:         15
+  Max Parameters ........:          4  Max Return Points .....:         13
+  Max Comment Lines .....:         28  Max Total Lines .......:        114
+         ------     -----     -----     ------     ------     -----       
+  Min LOC ...............:          1
+  Min eLOC ..............:          1  Min lLOC ..............:          0
+  Min Cyclomatic Comp. ..:          1  Min Interface Comp. ...:          1
+  Min Parameters ........:          0  Min Return Points .....:          1
+  Min Comment Lines .....:          0  Min Total Lines .......:          1
+
+  ------------------------------------------------------------------------
+
+                             ~~ File Summary ~~
+
+  C Source Files *.c ....:          0  C/C++ Include Files *.h:          3
+  C++ Source Files *.c* .:          4  C++ Include Files *.h* :          0
+  C# Source Files *.cs ..:          0  Java Source File *.jav*:          0
+  Other File Count ......:          0  Total File Count ......:          7
+
+
+          Shareware evaluation licenses process only 20 files.
+          Paid licenses enable processing for an unlimited number of files.
+
+  ________________________________________________________________________
+
+                      Report Banner - Edit rsm.cfg File
